@@ -3,8 +3,14 @@ import PageHero from '../components/common/PageHero';
 import DarshanBar from '../components/features/DarshanBar';
 import SectionHeader from '../components/common/SectionHeader';
 import GalleryGrid from '../components/cards/GalleryGrid';
+import usePageMeta from '../hooks/usePageMeta';
 
 export default function Gallery() {
+  usePageMeta(
+    'Photo Gallery | Kannamcodu Sree Subrahmanya Swami Temple',
+    'Explore holy pictures and visual memories of Kannamcodu Sree Subrahmanya Swami Temple, including Vel Kavadi, Manjal Neerattu, and temple architecture.'
+  );
+
   return (
     <>
       <PageHero

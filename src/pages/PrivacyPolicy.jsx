@@ -1,9 +1,15 @@
 import PageHero from '../components/common/PageHero';
 import DarshanBar from '../components/features/DarshanBar';
 import SectionHeader from '../components/common/SectionHeader';
+import usePageMeta from '../hooks/usePageMeta';
 import { TEMPLE_INFO } from '../utils/constants';
 
 export default function PrivacyPolicy() {
+  usePageMeta(
+    'Privacy Policy & Disclaimers | Kannamcodu Sree Subrahmanya Swami Temple',
+    'Official privacy policy, terms of use, and DPDP Act 2023 compliance details for Kannamcodu Sree Subrahmanya Swami Temple portal.'
+  );
+
   return (
     <>
       <PageHero
@@ -26,9 +32,9 @@ export default function PrivacyPolicy() {
             style={{ maxWidth: '900px', borderColor: 'var(--border-gold)' }}
           >
             {/* Section 1: Nature of Website */}
-            <h4 className="fw-bold mb-3" style={{ color: 'var(--dark-brown)' }}>
+            <h2 className="h4 fw-bold mb-3" style={{ color: 'var(--dark-brown)' }}>
               1. Nature and Status of the Website
-            </h4>
+            </h2>
             <p className="text-muted leading-relaxed">
               This website (<strong>kannamkodetemple.netlify.app</strong>) is the official public
               informational portal of <strong>{TEMPLE_INFO.name}</strong>, located at Vettikkavala,
@@ -39,9 +45,9 @@ export default function PrivacyPolicy() {
             <hr className="my-4" />
 
             {/* Section 2: Data Protection Compliance */}
-            <h4 className="fw-bold mb-3" style={{ color: 'var(--dark-brown)' }}>
+            <h2 className="h4 fw-bold mb-3" style={{ color: 'var(--dark-brown)' }}>
               2. Privacy & Data Handling (DPDP Act, 2023 Compliance)
-            </h4>
+            </h2>
             <p className="text-muted leading-relaxed">
               We respect your privacy under the{' '}
               <em>Digital Personal Data Protection Act, 2023 (DPDPA)</em> and relevant Indian IT
@@ -73,9 +79,9 @@ export default function PrivacyPolicy() {
             <hr className="my-4" />
 
             {/* Section 3: Financial Transactions */}
-            <h4 className="fw-bold mb-3" style={{ color: 'var(--dark-brown)' }}>
+            <h2 className="h4 fw-bold mb-3" style={{ color: 'var(--dark-brown)' }}>
               3. Payments and Offerings Disclaimer
-            </h4>
+            </h2>
             <p className="text-muted leading-relaxed">
               This website{' '}
               <strong>
@@ -90,9 +96,9 @@ export default function PrivacyPolicy() {
             <hr className="my-4" />
 
             {/* Section 4: Copyright and Intellectual Property */}
-            <h4 className="fw-bold mb-3" style={{ color: 'var(--dark-brown)' }}>
+            <h2 className="h4 fw-bold mb-3" style={{ color: 'var(--dark-brown)' }}>
               4. Copyright and Intellectual Property Notice
-            </h4>
+            </h2>
             <p className="text-muted leading-relaxed">
               All visual assets, temple photographs, deity imagery, festive documentation, and
               Malayalam content published on this website are the property of{' '}
@@ -104,9 +110,9 @@ export default function PrivacyPolicy() {
             <hr className="my-4" />
 
             {/* Section 5: Grievance Redressal and Contact */}
-            <h4 className="fw-bold mb-3" style={{ color: 'var(--dark-brown)' }}>
+            <h2 className="h4 fw-bold mb-3" style={{ color: 'var(--dark-brown)' }}>
               5. Grievance Officer & Contact Information
-            </h4>
+            </h2>
             <p className="text-muted leading-relaxed mb-2">
               For inquiries regarding website content, privacy concerns, or institutional
               clarifications, please reach out to the authorized Temple Committee administration:

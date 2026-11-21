@@ -9,16 +9,7 @@ const triggerConfetti = (opts) => {
   confettiPromise.then((confetti) => confetti(opts)).catch(() => {});
 };
 
-/**
- * 3D Interactive Divine Sannidhanam Experience
- * Features:
- * 1. Real-time 3D Canvas rendering a 3D Golden Sacred Vel (ശക്തിവേൽ), Floating Lotus, and Temple Sanctum Halo
- * 2. 3D Raymarching / Perspective geometry with interactive mouse/touch drag rotation & gyro tilting
- * 3. Interactive Brass Aarti Deepam (നിലവിളക്ക്) with dynamic particle flames and aarti circulation
- * 4. Resonant 3D Temple Brass Bell with multi-harmonic chime audio synthesis
- * 5. Sacred Pushpanjali offering with cascading petals gravitating towards the 3D Vel
- * 6. Live Saravana Bhava chant counter with vibrational feedback
- */
+/** Interactive devotion hub: canvas 2.5D Vel/lotus, aarti, bell, pushpanjali, chant counter. */
 export default function InteractiveDevotion() {
   const [flowerCount, setFlowerCount] = useState(0);
   const [isAartiActive, setIsAartiActive] = useState(false);
@@ -34,27 +25,20 @@ export default function InteractiveDevotion() {
   const flowersParticlesRef = useRef([]);
 
   const bellAudioRef = useRef(null);
-
+  const aartiRef = useRef(false);
   useEffect(() => {
-    // Preload authentic temple brass bell audio
-    bellAudioRef.current = new Audio('/audio/temple-bell.wav');
-    bellAudioRef.current.preload = 'auto';
-  }, []);
+    aartiRef.current = isAartiActive;
+  }, [isAartiActive]);
 
   // Play authentic resonant temple brass bell sound
   const playSacredBellSound = useCallback(() => {
     try {
-      if (bellAudioRef.current) {
-        bellAudioRef.current.currentTime = 0;
-        const playPromise = bellAudioRef.current.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(() => {
-            // Autoplay policy or fallback
-          });
-        }
-      }
+      if (!bellAudioRef.current) bellAudioRef.current = new Audio('/audio/temple-bell.mp3');
+      const a = bellAudioRef.current;
+      a.currentTime = 0;
+      a.play()?.catch(() => {});
     } catch {
-      // Audio fallback
+      /* ignore */
     }
   }, []);
 
@@ -146,9 +130,13 @@ export default function InteractiveDevotion() {
       if (!canvas || !canvas.parentElement) return;
       const w = canvas.parentElement.clientWidth || canvas.clientWidth;
       const h = canvas.parentElement.clientHeight || canvas.clientHeight || (window.innerWidth < 576 ? 500 : 420);
-      if (w && h && (canvas.width !== w || canvas.height !== h)) {
-        width = canvas.width = w;
-        height = canvas.height = h;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (w && h && (width !== w || height !== h || canvas.width !== Math.round(w * dpr))) {
+        width = w;
+        height = h;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
     };
 
@@ -169,11 +157,21 @@ export default function InteractiveDevotion() {
 
     // IntersectionObserver: Only render 3D frames when devotion section is in/near viewport
     let observer;
+    let isTabVisible = !document.hidden;
+
+    const handleVisibilityChange = () => {
+      isTabVisible = !document.hidden;
+      if (isVisible && isTabVisible && !animFrameIdRef.current) {
+        render();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
     if ('IntersectionObserver' in window) {
       observer = new IntersectionObserver(
         ([entry]) => {
           isVisible = entry.isIntersecting;
-          if (isVisible && !animFrameIdRef.current) {
+          if (isVisible && isTabVisible && !animFrameIdRef.current) {
             render();
           }
         },
@@ -221,7 +219,7 @@ export default function InteractiveDevotion() {
     let clock = 0;
 
     const render = () => {
-      if (!isVisible) {
+      if (!isVisible || !isTabVisible) {
         animFrameIdRef.current = null;
         return;
       }
@@ -234,7 +232,7 @@ export default function InteractiveDevotion() {
       const cy = isMobile ? height * 0.35 : height / 2 + 20;
 
       // Auto rotation + user interactive drag
-      const curRotY = rotationRef.current.y + (isAartiActive ? Math.sin(clock * 1.5) * 0.15 : 0);
+      const curRotY = rotationRef.current.y + (aartiRef.current ? Math.sin(clock * 1.5) * 0.15 : 0);
       const curRotX = rotationRef.current.x + Math.sin(clock * 0.8) * 0.05 - 0.12;
 
       // Slowly return drag to center when released
@@ -400,9 +398,10 @@ export default function InteractiveDevotion() {
       const vibhutiY = vTip.py + (vNeck.py - vTip.py) * 0.42;
       ctx.beginPath();
       ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-      ctx.roundRect(cx - 10 * vTip.scale, vibhutiY - 5, 20 * vTip.scale, 2.5, 2);
-      ctx.roundRect(cx - 10 * vTip.scale, vibhutiY, 20 * vTip.scale, 2.5, 2);
-      ctx.roundRect(cx - 10 * vTip.scale, vibhutiY + 5, 20 * vTip.scale, 2.5, 2);
+      const vw = 20 * vTip.scale;
+      ctx.fillRect(cx - vw / 2, vibhutiY - 5, vw, 2.5);
+      ctx.fillRect(cx - vw / 2, vibhutiY, vw, 2.5);
+      ctx.fillRect(cx - vw / 2, vibhutiY + 5, vw, 2.5);
       ctx.fill();
 
       // Kumkum Pottu
@@ -412,7 +411,7 @@ export default function InteractiveDevotion() {
       ctx.fill();
 
       // ── 4. Aarti Lamp Orbit (ദീപസമർപ്പണം) ──
-      if (isAartiActive) {
+      if (aartiRef.current) {
         const aartiRadius = 90;
         const aartiAngle = clock * 3.5;
         const ax = Math.cos(aartiAngle) * aartiRadius;
@@ -483,36 +482,27 @@ export default function InteractiveDevotion() {
 
     return () => {
       window.removeEventListener('resize', handleResize);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       if (resizeObserver) resizeObserver.disconnect();
       if (observer) observer.disconnect();
       if (animFrameIdRef.current) cancelAnimationFrame(animFrameIdRef.current);
     };
-  }, [isAartiActive]);
+  }, []);
 
   // Touch and Mouse Drag handlers for 3D Interactivity
   const handlePointerDown = (e) => {
+    if (e.target.closest('button')) return; // keep button clicks working
     isDraggingRef.current = true;
-    lastMousePosRef.current = {
-      x: e.clientX || (e.touches && e.touches[0].clientX) || 0,
-      y: e.clientY || (e.touches && e.touches[0].clientY) || 0,
-    };
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    lastMousePosRef.current = { x: e.clientX, y: e.clientY };
   };
 
   const handlePointerMove = (e) => {
     if (!isDraggingRef.current) return;
-    const clientX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
-    const clientY = e.clientY || (e.touches && e.touches[0].clientY) || 0;
-
-    const deltaX = clientX - lastMousePosRef.current.x;
-    const deltaY = clientY - lastMousePosRef.current.y;
-
-    rotationRef.current.y += deltaX * 0.009;
-    rotationRef.current.x += deltaY * 0.009;
-
-    // Constrain X rotation to prevent flipping upside down
+    rotationRef.current.y += (e.clientX - lastMousePosRef.current.x) * 0.009;
+    rotationRef.current.x += (e.clientY - lastMousePosRef.current.y) * 0.009;
     rotationRef.current.x = Math.max(-0.45, Math.min(0.45, rotationRef.current.x));
-
-    lastMousePosRef.current = { x: clientX, y: clientY };
+    lastMousePosRef.current = { x: e.clientX, y: e.clientY };
   };
 
   const handlePointerUp = () => {
@@ -527,7 +517,7 @@ export default function InteractiveDevotion() {
           className="badge px-3 py-2 rounded-pill mb-2"
           style={{ background: 'rgba(212, 160, 23, 0.2)', border: '1px solid var(--gold-light)' }}
         >
-          <i className="fas fa-cube me-2 text-warning"></i>3D വർച്വൽ സന്നിധാനം · 3D SACRED SANCTUM
+          <i className="fas fa-cube me-2 text-warning" aria-hidden="true"></i>3D വർച്വൽ സന്നിധാനം · 3D SACRED SANCTUM
         </span>
         <h2
           className="section-title text-white mb-1"
@@ -548,14 +538,13 @@ export default function InteractiveDevotion() {
           border: '1.5px solid rgba(247, 208, 102, 0.35)',
           boxShadow: 'inset 0 0 50px rgba(0,0,0,0.8), 0 10px 30px rgba(0,0,0,0.6)',
           cursor: 'grab',
-          touchAction: 'none',
+          touchAction: 'pan-y',
         }}
-        onMouseDown={handlePointerDown}
-        onMouseMove={handlePointerMove}
-        onMouseUp={handlePointerUp}
-        onTouchStart={handlePointerDown}
-        onTouchMove={handlePointerMove}
-        onTouchEnd={handlePointerUp}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        onLostPointerCapture={handlePointerUp}
       >
         <canvas ref={canvasRef} style={{ width: '100%', height: '100%', display: 'block' }} />
 
@@ -579,7 +568,7 @@ export default function InteractiveDevotion() {
               textOverflow: 'ellipsis',
             }}
           >
-            <i className="fas fa-arrows-up-down-left-right me-1"></i> Drag to rotate
+            <i className="fas fa-arrows-up-down-left-right me-1" aria-hidden="true"></i> Drag to rotate
           </div>
 
           {/* Live Aarti Active Badge */}
@@ -674,7 +663,7 @@ export default function InteractiveDevotion() {
                     width: '46px',
                     height: '46px',
                     cursor: 'pointer',
-                    transition: 'all 0.3s ease',
+                    transition: 'transform 0.3s ease, box-shadow 0.3s ease',
                     boxShadow: isLit ? '0 0 16px rgba(255, 160, 0, 0.8)' : 'none',
                   }}
                   title={isLit ? 'Lit' : 'Click to light lamp'}

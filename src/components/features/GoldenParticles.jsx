@@ -46,13 +46,23 @@ export default function GoldenParticles() {
     };
     window.addEventListener('resize', handleResize, { passive: true });
 
-    // Pause animation when canvas is scrolled out of viewport
+    // Pause animation when canvas is scrolled out of viewport or tab is hidden
     let observer;
+    let isTabVisible = !document.hidden;
+
+    const handleVisibilityChange = () => {
+      isTabVisible = !document.hidden;
+      if (isVisible && isTabVisible && !animationFrameId) {
+        render();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
     if ('IntersectionObserver' in window) {
       observer = new IntersectionObserver(
         ([entry]) => {
           isVisible = entry.isIntersecting;
-          if (isVisible && !animationFrameId) {
+          if (isVisible && isTabVisible && !animationFrameId) {
             render();
           }
         },
@@ -61,7 +71,7 @@ export default function GoldenParticles() {
       observer.observe(canvas);
     } else {
       isVisible = true;
-      render();
+      if (isTabVisible) render();
     }
 
     // 16-18 particles on mobile, 40 on desktop
@@ -77,7 +87,7 @@ export default function GoldenParticles() {
     }));
 
     const render = () => {
-      if (!isVisible) {
+      if (!isVisible || !isTabVisible) {
         animationFrameId = null;
         return;
       }
@@ -117,6 +127,7 @@ export default function GoldenParticles() {
 
     return () => {
       window.removeEventListener('resize', handleResize);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       if (observer) observer.disconnect();
       if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };

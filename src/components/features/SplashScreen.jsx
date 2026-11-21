@@ -1,45 +1,78 @@
 import { useState, useEffect } from 'react';
 import ShinyText from '../common/reactbits/ShinyText';
 import BlurText from '../common/reactbits/BlurText';
-import GoldenParticles from './GoldenParticles';
 
 /**
- * Festive Devotional Splash Screen (Festive String Lights & Polaroid Garland Adaptation)
- * Inspired by Kerala festival celebration bunting:
- * - Hanging festoon light garlands glowing warmly across the twilight sky.
- * - Suspended polaroid photos of temple rituals, Thaipooyam, Vel, and architecture clipped to fairy lights.
- * - Dreamy atmospheric glow with bokeh and warm dusk temple background.
- * - Centered glowing temple name with elegant Malayalam typography.
+ * Festive devotional splash: fairy-light garlands with hanging temple polaroids.
+ * Short (~1.3s), skippable by click, hidden from assistive tech.
  */
+
+const VelIcon = () => (
+  <svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 1c3 3 4.5 6 4 9-.4 2-1.8 3.2-3 3.8V15h2v1.5h-2V23h-2v-6.5H9V15h2v-1.2C9.8 13.2 8.4 12 8 10c-.5-3 1-6 4-9z" />
+  </svg>
+);
+
+const THUMB_SIZE = 120; // set to your real thumbnail size
+
+const topGarland = [
+  { src: '/images/splash-thumbs/temple-front.webp', caption: 'ക്ഷേത്രം', rot: -5 },
+  { src: '/images/splash-thumbs/thaipusam-1.webp', caption: 'തൈപ്പൂയം', rot: 4 },
+  { src: '/images/splash-thumbs/deity.webp', caption: 'ശ്രീ സുബ്രഹ്മണ്യൻ', rot: -3 },
+  { src: '/images/splash-thumbs/VKP1.webp', caption: 'ശക്തിവേൽ', rot: 5 },
+  { src: '/images/splash-thumbs/skanda-shasti.webp', caption: 'സ്കന്ദഷഷ്ഠി', rot: -4 },
+];
+
+const bottomGarland = [
+  { src: '/images/splash-thumbs/AKP1.webp', caption: 'അഗ്നിക്കാവടി', rot: 4 },
+  { src: '/images/splash-thumbs/uthram-pooja.webp', caption: 'ഉത്രം പൂജ', rot: -3 },
+  { src: '/images/splash-thumbs/thaipusam-2.webp', caption: 'കാവടിയാട്ടം', rot: 5 },
+  { src: '/images/splash-thumbs/VNP1.webp', caption: 'വെള്ളിനീരാട്ട്', rot: -4 },
+  { src: '/images/splash-thumbs/temple-aerial.webp', caption: 'സന്നിധാനം', rot: 3 },
+];
+
+function Polaroid({ item, idx, base }) {
+  return (
+    <div
+      className="hanging-polaroid"
+      style={{
+        transform: `rotate(${item.rot}deg)`,
+        animationDelay: `${base + idx * 0.12}s`,
+      }}
+    >
+      <div className="polaroid-pin" />
+      <div className="polaroid-inner">
+        <img
+          src={item.src}
+          alt=""
+          width={THUMB_SIZE}
+          height={THUMB_SIZE}
+          decoding="async"
+          fetchPriority="low"
+          className="polaroid-img"
+        />
+        <span className="polaroid-caption">{item.caption}</span>
+      </div>
+    </div>
+  );
+}
+
 export default function SplashScreen({ onFinish }) {
   const [fading, setFading] = useState(false);
 
   useEffect(() => {
-    // Skip if running automated tests or Lighthouse
-    if (typeof navigator !== 'undefined' && navigator.webdriver) {
-      if (onFinish) onFinish();
-      return;
-    }
-
-    // Respect user prefers-reduced-motion: if reduced motion is requested, dismiss immediately
+    // Respect prefers-reduced-motion: dismiss immediately
     if (
       typeof window !== 'undefined' &&
       window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
-      if (onFinish) onFinish();
+      onFinish?.();
       return;
     }
 
-    // Festive photo bunting holds for 1.8 seconds then smoothly fades out
-    const fadeTimer = setTimeout(() => {
-      setFading(true);
-    }, 1800);
-
-    // Completely unmount after fade transition completes
-    const exitTimer = setTimeout(() => {
-      if (onFinish) onFinish();
-    }, 2400);
+    const fadeTimer = setTimeout(() => setFading(true), 900);
+    const exitTimer = setTimeout(() => onFinish?.(), 1300);
 
     return () => {
       clearTimeout(fadeTimer);
@@ -47,35 +80,19 @@ export default function SplashScreen({ onFinish }) {
     };
   }, [onFinish]);
 
-  // Authentic temple photos for the hanging bunting garlands (Optimized WebP thumbnails)
-  const topGarland = [
-    { src: '/images/splash-thumbs/temple-front.webp', caption: 'ക്ഷേത്രം', rot: -5 },
-    { src: '/images/splash-thumbs/thaipusam-1.webp', caption: 'തൈപ്പൂയം', rot: 4 },
-    { src: '/images/splash-thumbs/deity.webp', caption: 'ശ്രീ സുബ്രഹ്മണ്യൻ', rot: -3 },
-    { src: '/images/splash-thumbs/VKP1.webp', caption: 'ശക്തിവേൽ', rot: 5 },
-    { src: '/images/splash-thumbs/skanda-shasti.webp', caption: 'സ്കന്ദഷഷ്ഠി', rot: -4 },
-  ];
-
-  const bottomGarland = [
-    { src: '/images/splash-thumbs/AKP1.webp', caption: 'അഗ്നിക്കാവടി', rot: 4 },
-    { src: '/images/splash-thumbs/uthram-pooja.webp', caption: 'ഉത്രം പൂജ', rot: -3 },
-    { src: '/images/splash-thumbs/thaipusam-2.webp', caption: 'കാവടിയാട്ടം', rot: 5 },
-    { src: '/images/splash-thumbs/VNP1.webp', caption: 'വെള്ളിനീരാട്ട്', rot: -4 },
-    { src: '/images/splash-thumbs/temple-aerial.webp', caption: 'സന്നിധാനം', rot: 3 },
-  ];
-
   return (
-    <div className={`devotional-splash-screen ${fading ? 'splash-fade-out' : ''}`}>
+    <div
+      className={`devotional-splash-screen ${fading ? 'splash-fade-out' : ''}`}
+      onClick={() => onFinish?.()}
+      aria-hidden="true"
+    >
       {/* Twilight Temple Background */}
       <div className="splash-fullscreen-bg" />
 
       {/* Atmospheric Festive Glow Overlay */}
       <div className="splash-gradient-overlay" />
 
-      {/* Floating Golden Sparks / Bokeh */}
-      <GoldenParticles />
-
-      {/* Festive Fairy Light Bulbs & Photo Garland: TOP STRAND */}
+      {/* TOP STRAND */}
       <div className="festive-garland-wrap garland-top">
         <svg className="garland-wire-svg" viewBox="0 0 1000 120" preserveAspectRatio="none">
           <path
@@ -86,7 +103,6 @@ export default function SplashScreen({ onFinish }) {
           />
         </svg>
 
-        {/* Hanging Bulbs */}
         <div className="fairy-bulbs-row">
           {[...Array(14)].map((_, i) => (
             <span
@@ -100,38 +116,28 @@ export default function SplashScreen({ onFinish }) {
           ))}
         </div>
 
-        {/* Suspended Polaroids on Top Strand */}
         <div className="polaroid-row polaroids-top">
           {topGarland.map((item, idx) => (
-            <div
-              key={`top-p-${idx}`}
-              className="hanging-polaroid"
-              style={{
-                transform: `rotate(${item.rot}deg)`,
-                animationDelay: `${0.1 + idx * 0.12}s`,
-              }}
-            >
-              <div className="polaroid-pin" />
-              <div className="polaroid-inner">
-                <img src={item.src} alt={item.caption} className="polaroid-img" />
-                <span className="polaroid-caption">{item.caption}</span>
-              </div>
-            </div>
+            <Polaroid key={`top-p-${idx}`} item={item} idx={idx} base={0.1} />
           ))}
         </div>
       </div>
 
-      {/* Centered Glowing Temple Identity / Festive Title */}
+      {/* Centered Temple Identity */}
       <div className="splash-center-content">
         <div className="d-flex align-items-center justify-content-center gap-2 mb-2 splash-mantra-row">
-          <span className="splash-vel-badge">🔱</span>
+          <span className="splash-vel-badge">
+            <VelIcon />
+          </span>
           <div className="splash-mantra">
             <ShinyText text="ॐ ശരവണ ഭവ ॐ" speed={3.2} />
           </div>
-          <span className="splash-vel-badge">🔱</span>
+          <span className="splash-vel-badge">
+            <VelIcon />
+          </span>
         </div>
 
-        <h1 className="splash-hero-title mb-1">
+        <div className="splash-hero-title mb-1">
           <span className="splash-place-label d-block">VETTIKKAVALA</span>
           <BlurText
             text="KANNAMCODU"
@@ -140,18 +146,17 @@ export default function SplashScreen({ onFinish }) {
             direction="bottom"
             className="splash-main-name"
           />
-        </h1>
+        </div>
 
-        <h2 className="splash-hero-mal">
+        <div className="splash-hero-mal">
           <BlurText
             text="ശ്രീ സുബ്രഹ്മണ്യ സ്വാമി ക്ഷേത്രം"
             delay={30}
             animateBy="words"
             direction="top"
           />
-        </h2>
+        </div>
 
-        {/* Golden Progress Bar */}
         <div className="splash-progress-track">
           <div className="splash-progress-bar"></div>
         </div>
@@ -159,7 +164,7 @@ export default function SplashScreen({ onFinish }) {
         <p className="splash-welcome-tag">ഭക്തിസാന്ദ്രമായ ദർശനത്തിലേക്ക് സ്വാഗതം</p>
       </div>
 
-      {/* Festive Fairy Light Bulbs & Photo Garland: BOTTOM STRAND */}
+      {/* BOTTOM STRAND */}
       <div className="festive-garland-wrap garland-bottom">
         <svg className="garland-wire-svg" viewBox="0 0 1000 120" preserveAspectRatio="none">
           <path
@@ -170,7 +175,6 @@ export default function SplashScreen({ onFinish }) {
           />
         </svg>
 
-        {/* Hanging Bulbs */}
         <div className="fairy-bulbs-row">
           {[...Array(14)].map((_, i) => (
             <span
@@ -184,23 +188,9 @@ export default function SplashScreen({ onFinish }) {
           ))}
         </div>
 
-        {/* Suspended Polaroids on Bottom Strand */}
         <div className="polaroid-row polaroids-bottom">
           {bottomGarland.map((item, idx) => (
-            <div
-              key={`bot-p-${idx}`}
-              className="hanging-polaroid"
-              style={{
-                transform: `rotate(${item.rot}deg)`,
-                animationDelay: `${0.25 + idx * 0.12}s`,
-              }}
-            >
-              <div className="polaroid-pin" />
-              <div className="polaroid-inner">
-                <img src={item.src} alt={item.caption} className="polaroid-img" />
-                <span className="polaroid-caption">{item.caption}</span>
-              </div>
-            </div>
+            <Polaroid key={`bot-p-${idx}`} item={item} idx={idx} base={0.25} />
           ))}
         </div>
       </div>

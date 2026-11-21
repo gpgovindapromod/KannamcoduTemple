@@ -33,19 +33,35 @@ export default function GalleryGrid({ limit = 0, showFilters = true }) {
 
       <div className="gallery-grid">
         {items.map((item) => (
-          <div key={item.id} className="gallery-item" onClick={() => setLightboxImg(item)}>
+          <div
+            key={item.id}
+            className="gallery-item"
+            role="button"
+            tabIndex={0}
+            onClick={() => setLightboxImg(item)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setLightboxImg(item);
+              }
+            }}
+            aria-label={`View photo: ${item.captionEng || item.caption}`}
+          >
             <div className="gallery-img-wrap">
               <img
                 src={item.url}
                 alt={item.captionEng || item.caption}
                 loading="lazy"
+                decoding="async"
+                width="600"
+                height="450"
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
             </div>
             <div className="gallery-overlay">
               <span className="gallery-overlay-text">{item.caption}</span>
             </div>
-            <i className="fas fa-search-plus gallery-overlay-icon"></i>
+            <i className="fas fa-search-plus gallery-overlay-icon" aria-hidden="true"></i>
           </div>
         ))}
       </div>

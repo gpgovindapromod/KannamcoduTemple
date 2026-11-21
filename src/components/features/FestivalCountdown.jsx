@@ -33,8 +33,37 @@ export default function FestivalCountdown() {
     };
 
     updateTimer();
-    const interval = setInterval(updateTimer, 1000);
-    return () => clearInterval(interval);
+    let interval = null;
+
+    const startTimer = () => {
+      if (!interval) {
+        updateTimer();
+        interval = setInterval(updateTimer, 1000);
+      }
+    };
+
+    const stopTimer = () => {
+      if (interval) {
+        clearInterval(interval);
+        interval = null;
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stopTimer();
+      } else {
+        startTimer();
+      }
+    };
+
+    startTimer();
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    return () => {
+      stopTimer();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
   }, []);
 
   // Collapse when clicking outside or scrolling
@@ -69,7 +98,7 @@ export default function FestivalCountdown() {
               className="badge bg-warning text-dark px-2 py-1 fw-bold"
               style={{ fontSize: '0.72rem' }}
             >
-              <i className="fas fa-fire me-1"></i>മഹാ ഉത്സവം
+              <i className="fas fa-fire me-1" aria-hidden="true"></i>മഹാ ഉത്സവം
             </span>
             <button
               type="button"
@@ -87,7 +116,7 @@ export default function FestivalCountdown() {
 
           {/* Prominently Highlight Upcoming Festival Date */}
           <div className="festival-date-highlight my-2">
-            <i className="fas fa-calendar-star me-1 text-warning"></i>
+            <i className="fas fa-calendar-star me-1 text-warning" aria-hidden="true"></i>
             <span className="festival-date-text">
               തീയതി: <strong>{targetDateStr}</strong>
             </span>
@@ -123,7 +152,7 @@ export default function FestivalCountdown() {
             style={{ fontSize: '0.78rem', fontFamily: 'var(--font-malayalam)' }}
             onClick={() => setExpanded(false)}
           >
-            10 ദിവസത്തെ ഉത്സവ വിവരങ്ങൾ <i className="fas fa-arrow-right ms-1"></i>
+            10 ദിവസത്തെ ഉത്സവ വിവരങ്ങൾ <i className="fas fa-arrow-right ms-1" aria-hidden="true"></i>
           </Link>
         </div>
       )}
@@ -141,7 +170,7 @@ export default function FestivalCountdown() {
         <span className="pill-val">
           {timeLeft.days}d {String(timeLeft.hours).padStart(2, '0')}h
         </span>
-        <i className={`fas fa-chevron-${expanded ? 'down' : 'up'} pill-arrow`}></i>
+        <i className={`fas fa-chevron-${expanded ? 'down' : 'up'} pill-arrow`} aria-hidden="true"></i>
       </button>
     </div>
   );

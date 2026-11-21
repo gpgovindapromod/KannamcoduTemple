@@ -123,6 +123,12 @@ html {
   scroll-behavior: smooth;
 }
 
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+
+
 html,
 body {
   min-height: 100%;
@@ -546,7 +552,6 @@ body {
 html {
   scroll-behavior: smooth;
 }
-
 html,
 body {
   overflow-x: hidden;
@@ -2496,6 +2501,42 @@ body::-webkit-scrollbar,
 }
 
 /* ==========================================================================
+   UTILITY CLASSES USED IN JSX
+   ========================================================================== */
+.nav-item {
+  list-style: none;
+}
+
+.text-maroon {
+  color: var(--dark-brown, #3d140e) !important;
+}
+
+.letter-spacing-1 {
+  letter-spacing: 1px;
+}
+
+.end-0 {
+  right: 0 !important;
+}
+
+.m-2 {
+  margin: 0.5rem !important;
+}
+
+.btn-dark {
+  color: #fff;
+  background-color: #212529;
+  border-color: #212529;
+}
+
+.btn-dark:hover,
+.btn-dark:focus {
+  color: #fff;
+  background-color: #1a1e21;
+  border-color: #191c1f;
+}
+
+/* ==========================================================================
    REACT BITS ANIMATIONS & MICRO-INTERACTIONS
    ========================================================================== */
 
@@ -2568,6 +2609,11 @@ body::-webkit-scrollbar,
 
 /* Compact Viewport Optimization for Home Festivals Section */
 .home-festivals-section {
+  background:
+    linear-gradient(135deg, rgba(30, 10, 4, 0.95) 0%, rgba(95, 18, 6, 0.92) 50%, rgba(30, 10, 4, 0.96) 100%),
+    url('/images/temple/temple-evening.webp') center/cover no-repeat;
+  border-top: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
   padding: 2.2rem 0 2.5rem;
 }
 

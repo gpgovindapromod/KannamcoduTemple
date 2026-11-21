@@ -1,41 +1,148 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import DarshanBar from '../components/features/DarshanBar';
 import SectionHeader from '../components/common/SectionHeader';
 import GalleryGrid from '../components/cards/GalleryGrid';
-import GoldenParticles from '../components/features/GoldenParticles';
-import InteractiveDevotion from '../components/features/InteractiveDevotion';
 import EventFeatureCard from '../components/cards/EventFeatureCard';
 import ShinyText from '../components/common/reactbits/ShinyText';
 import AnimatedContent from '../components/common/reactbits/AnimatedContent';
+import usePageMeta from '../hooks/usePageMeta';
 import { TEMPLE_INFO } from '../utils/constants';
 import { buildTelLink } from '../utils/helpers';
 
-export default function Home() {
-  const carouselImages = [
-    '/images/1.webp',
-    '/images/2.webp',
-    '/images/3.webp',
-    '/images/4.webp',
-    '/images/5.webp',
-    '/images/6.webp',
-  ];
+// Below-the-fold / decorative: kept out of the initial bundle
+const InteractiveDevotion = lazy(() => import('../components/features/InteractiveDevotion'));
+const GoldenParticles = lazy(() => import('../components/features/GoldenParticles'));
 
-  const [activeSlide, setActiveSlide] = useState(0);
+const TEMPLE_YEARS = 125;
+
+// TODO: replace each alt with a real description of the photo
+const CAROUSEL = [
+  { src: '/images/1.webp', alt: 'Kannamcodu Subrahmanya Swami Temple, view 1' },
+  { src: '/images/2.webp', alt: 'Kannamcodu Subrahmanya Swami Temple, view 2' },
+  { src: '/images/3.webp', alt: 'Kannamcodu Subrahmanya Swami Temple, view 3' },
+  { src: '/images/4.webp', alt: 'Kannamcodu Subrahmanya Swami Temple, view 4' },
+  { src: '/images/5.webp', alt: 'Kannamcodu Subrahmanya Swami Temple, view 5' },
+  { src: '/images/6.webp', alt: 'Kannamcodu Subrahmanya Swami Temple, view 6' },
+];
+
+const TEMPLE_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'HinduTemple',
+  name: 'Kannamcodu Sree Subrahmanya Swami Temple',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Vettikkavala, Kottarakkara',
+    addressRegion: 'Kerala',
+    addressCountry: 'IN',
+  },
+  telephone: TEMPLE_INFO.phones[0].display,
+};
+
+/** Mounts children only once the placeholder nears the viewport. */
+function LazyOnView({ children, minHeight = 700 }) {
+  const ref = useRef(null);
+  const [show, setShow] = useState(false);
 
   useEffect(() => {
+    const el = ref.current;
+    if (!el || !('IntersectionObserver' in window)) {
+      setShow(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShow(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '300px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref} style={{ minHeight: show ? undefined : minHeight }}>
+      {show && <Suspense fallback={null}>{children}</Suspense>}
+    </div>
+  );
+}
+
+/** Mounts children when the browser is idle, so decoration never competes with LCP. */
+function IdleMount({ children }) {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    let id;
+    if ('requestIdleCallback' in window) {
+      id = window.requestIdleCallback(() => setReady(true), { timeout: 2500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    id = setTimeout(() => setReady(true), 1200);
+    return () => clearTimeout(id);
+  }, []);
+
+  return ready ? <Suspense fallback={null}>{children}</Suspense> : null;
+}
+
+export default function Home() {
+  usePageMeta(
+    'Kannamcodu Sree Subrahmanya Swami Temple | Official Portal',
+    'Official website of Kannamcodu Sree Subrahmanya Swami Temple, Vettikkavala, Kottarakkara, Kollam, Kerala. 125+ years of divine sanctity, rituals, festivals, and darshan.'
+  );
+
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [paused, setPaused] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  );
+  const [carouselInView, setCarouselInView] = useState(false);
+  const carouselRef = useRef(null);
+
+  const total = CAROUSEL.length;
+  const goToSlide = (idx) => setActiveSlide(idx);
+  const prevSlide = () => setActiveSlide((p) => (p - 1 + total) % total);
+  const nextSlide = () => setActiveSlide((p) => (p + 1) % total);
+
+  // Track whether the carousel is on screen
+  useEffect(() => {
+    const el = carouselRef.current;
+    if (!el || !('IntersectionObserver' in window)) {
+      setCarouselInView(true);
+      return;
+    }
+    const io = new IntersectionObserver(([e]) => setCarouselInView(e.isIntersecting), {
+      threshold: 0.2,
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Auto-advance only when visible, tab active, and not paused
+  useEffect(() => {
+    if (paused || !carouselInView) return;
     const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % carouselImages.length);
+      if (!document.hidden) setActiveSlide((p) => (p + 1) % total);
     }, 3500);
     return () => clearInterval(timer);
-  }, [carouselImages.length]);
+  }, [paused, carouselInView, total]);
 
-  const goToSlide = (idx) => setActiveSlide(idx);
-  const prevSlide = () => setActiveSlide((prev) => (prev - 1 + carouselImages.length) % carouselImages.length);
-  const nextSlide = () => setActiveSlide((prev) => (prev + 1) % carouselImages.length);
+  // Prefetch the next slide so the fade never shows an unloaded image
+  useEffect(() => {
+    const img = new Image();
+    img.src = CAROUSEL[(activeSlide + 1) % total].src;
+  }, [activeSlide, total]);
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(TEMPLE_JSON_LD) }}
+      />
+
       {/* ── HERO SECTION ── */}
       <section className="hero-section position-relative overflow-hidden" id="hero">
         <picture className="hero-bg-picture">
@@ -51,21 +158,30 @@ export default function Home() {
           />
         </picture>
         <div className="hero-bg-overlay"></div>
-        <GoldenParticles />
+        <IdleMount>
+          <GoldenParticles />
+        </IdleMount>
         <div className="hero-content">
-          <div className="hero-vel-icon">🔱</div>
+          {/* Vel (spear) icon */}
+          <div className="hero-vel-icon" aria-hidden="true">
+            <svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1c3 3 4.5 6 4 9-.4 2-1.8 3.2-3 3.8V15h2v1.5h-2V23h-2v-6.5H9V15h2v-1.2C9.800 13.200 8.400 12 8 10c-.5-3 1-6 4-9z" />
+            </svg>
+          </div>
 
-          <div className="hero-subtitle-top">
+          <div className="hero-subtitle-top" lang="ml">
             <ShinyText text="ॐ ശരവണ ഭവ ॐ" speed={3.5} />
           </div>
 
           <h1 className="hero-title">
             <span className="d-block hero-title-place">Vettikkavala</span>
             <span className="d-block hero-title-main">Kannamcodu</span>
-            <span className="hero-title-mal d-block mt-2">ശ്രീ സുബ്രഹ്മണ്യ സ്വാമി ക്ഷേത്രം</span>
+            <span className="hero-title-mal d-block mt-2" lang="ml">
+              ശ്രീ സുബ്രഹ്മണ്യ സ്വാമി ക്ഷേത്രം
+            </span>
           </h1>
 
-          <p className="hero-desc">
+          <p className="hero-desc" lang="ml">
             കൊല്ലം കൊട്ടാരക്കര താലൂക്കിലെ ചരിത്രപ്രസിദ്ധമായ പുണ്യ സങ്കേതം · ശ്രീനാരായണ ഗുരുദേവ
             ശിഷ്യൻ കൊച്ചുനാരായണസ്വാമികളാൽ വേൽ പ്രതിഷ്ഠിതമായ പുണ്യഭൂമി
           </p>
@@ -73,32 +189,32 @@ export default function Home() {
           {/* Quick Contact & Direction Bar */}
           <div className="hero-contact-strip my-3">
             <a href={buildTelLink(TEMPLE_INFO.phones[0].raw)} className="hero-pill-btn">
-              <i className="fas fa-phone-alt text-warning"></i>
+              <i className="fas fa-phone-alt text-warning" aria-hidden="true"></i>
               {TEMPLE_INFO.phones[0].display}
             </a>
             <a href={buildTelLink(TEMPLE_INFO.phones[1].raw)} className="hero-pill-btn">
-              <i className="fas fa-phone-alt text-warning"></i>
+              <i className="fas fa-phone-alt text-warning" aria-hidden="true"></i>
               {TEMPLE_INFO.phones[1].display}
             </a>
           </div>
 
           {/* Main Action Buttons */}
-          <div className="hero-actions">
+          <div className="hero-actions" lang="ml">
             <a href="#about" className="btn-hero-primary">
-              <i className="fas fa-landmark me-2"></i>ക്ഷേത്ര ചരിത്രം
+              <i className="fas fa-landmark me-2" aria-hidden="true"></i>ക്ഷേത്ര ചരിത്രം
             </a>
             <Link to="/pooja" className="btn-hero-secondary">
-              <i className="fas fa-hand-holding-heart me-2"></i>വഴിപാടുകൾ
+              <i className="fas fa-hand-holding-heart me-2" aria-hidden="true"></i>വഴിപാടുകൾ
             </Link>
             <Link to="/events" className="btn-hero-secondary">
-              <i className="fas fa-calendar-star me-2"></i>ഉത്സവങ്ങൾ
+              <i className="fas fa-calendar-star me-2" aria-hidden="true"></i>ഉത്സവങ്ങൾ
             </Link>
           </div>
         </div>
 
         <div className="hero-scroll-indicator">
           <a href="#about" aria-label="Scroll down">
-            <i className="fas fa-chevron-down"></i>
+            <i className="fas fa-chevron-down" aria-hidden="true"></i>
           </a>
         </div>
       </section>
@@ -106,11 +222,13 @@ export default function Home() {
       {/* ── REUSABLE DARSHAN TIME BANNER ── */}
       <DarshanBar />
 
-      {/* ── INTERACTIVE DEVOTIONAL HUB ── */}
+      {/* ── INTERACTIVE DEVOTIONAL HUB (lazy, mounts near viewport) ── */}
       <div className="container">
-        <AnimatedContent distance={35} duration={0.7}>
-          <InteractiveDevotion />
-        </AnimatedContent>
+        <LazyOnView>
+          <AnimatedContent distance={35} duration={0.7}>
+            <InteractiveDevotion />
+          </AnimatedContent>
+        </LazyOnView>
       </div>
 
       {/* ── ABOUT SECTION ── */}
@@ -133,23 +251,25 @@ export default function Home() {
                     style={{ borderColor: 'rgba(212, 160, 23, 0.25)' }}
                   >
                     <div className="about-icon-badge">
-                      <i className="fas fa-landmark text-warning fs-4"></i>
+                      <i className="fas fa-landmark text-warning fs-4" aria-hidden="true"></i>
                     </div>
                     <div>
                       <span className="text-uppercase fw-bold text-warning letter-spacing-1 small">
-                        125+ Years of Sanctity
+                        {TEMPLE_YEARS}+ Years of Sanctity
                       </span>
-                      <h3
+                      <h2
                         className="h4 mb-0 fw-bold text-maroon"
                         style={{ fontFamily: 'var(--font-heading)' }}
+                        lang="ml"
                       >
                         ചരിത്രവും പവിത്രതയും
-                      </h3>
+                      </h2>
                     </div>
                   </div>
 
                   <div
                     className="about-narrative text-dark"
+                    lang="ml"
                     style={{
                       fontFamily: 'var(--font-malayalam)',
                       fontSize: '1.02rem',
@@ -161,10 +281,12 @@ export default function Home() {
                     <p className="mb-3">
                       ശ്രീനാരായണ ഗുരുദേവന്റെ പാദമുദ്രയാൽ ധന്യമായ, സാധാരണക്കാരും കർഷകരും മാത്രം
                       വസിച്ചിരുന്ന കണ്ണംകോട് എന്ന കൊച്ചുഗ്രാമത്തിൽ{' '}
-                      <span className="fw-bold text-maroon">125 വർഷങ്ങൾക്കു മുമ്പ്</span> ഗുരുദേവ
-                      ശിഷ്യനായ ശ്രീ കൊച്ചുനാരായണസ്വാമി എത്തിച്ചേർന്നു. ഇപ്പോൾ ക്ഷേത്രം സ്ഥിതി
-                      ചെയ്യുന്ന പുണ്യഭൂമി ക്ഷേത്രനിർമ്മാണത്തിന് അനുയോജ്യമാണെന്ന ഗുരുദേവ കൽപ്പന
-                      അദ്ദേഹം ഭക്തജനങ്ങളെ അറിയിച്ചു.
+                      <span className="fw-bold text-maroon">
+                        {TEMPLE_YEARS} വർഷങ്ങൾക്കു മുമ്പ്
+                      </span>{' '}
+                      ഗുരുദേവ ശിഷ്യനായ ശ്രീ കൊച്ചുനാരായണസ്വാമി എത്തിച്ചേർന്നു. ഇപ്പോൾ ക്ഷേത്രം
+                      സ്ഥിതി ചെയ്യുന്ന പുണ്യഭൂമി ക്ഷേത്രനിർമ്മാണത്തിന് അനുയോജ്യമാണെന്ന ഗുരുദേവ
+                      കൽപ്പന അദ്ദേഹം ഭക്തജനങ്ങളെ അറിയിച്ചു.
                     </p>
 
                     <div
@@ -197,24 +319,42 @@ export default function Home() {
             {/* Carousel & Temple Photos Column */}
             <div className="col-lg-5">
               <AnimatedContent direction="horizontal" reverse={true} distance={25} duration={0.65}>
-                <div className="about-visual-wrapper shadow-lg rounded-4 overflow-hidden position-relative">
-                  <div id="aboutCarouselReact" className="carousel slide carousel-fade">
+                <div
+                  ref={carouselRef}
+                  className="about-visual-wrapper shadow-lg rounded-4 overflow-hidden position-relative"
+                >
+                  <div
+                    id="aboutCarouselReact"
+                    className="carousel slide carousel-fade"
+                    role="region"
+                    aria-roledescription="carousel"
+                    aria-label="Temple photos"
+                  >
                     <div className="carousel-indicators">
-                      {carouselImages.map((_, idx) => (
+                      {CAROUSEL.map((_, idx) => (
                         <button
                           key={idx}
                           type="button"
                           onClick={() => goToSlide(idx)}
                           className={idx === activeSlide ? 'active' : ''}
-                          aria-label={`Slide ${idx + 1}`}
+                          aria-label={`Go to slide ${idx + 1}`}
+                          aria-current={idx === activeSlide ? 'true' : undefined}
                         ></button>
                       ))}
                     </div>
-                    <div className="carousel-inner position-relative">
-                      {carouselImages.map((src, idx) => (
+
+                    <div
+                      className="carousel-inner position-relative"
+                      aria-live={paused ? 'polite' : 'off'}
+                    >
+                      {CAROUSEL.map((slide, idx) => (
                         <div
-                          key={idx}
+                          key={slide.src}
                           className={`carousel-item ${idx === activeSlide ? 'active' : ''}`}
+                          role="group"
+                          aria-roledescription="slide"
+                          aria-label={`${idx + 1} of ${total}`}
+                          aria-hidden={idx === activeSlide ? undefined : 'true'}
                           style={{
                             position: idx === 0 ? 'relative' : 'absolute',
                             top: 0,
@@ -228,17 +368,18 @@ export default function Home() {
                           }}
                         >
                           <img
-                            src={src}
+                            src={slide.src}
                             width="600"
                             height="450"
                             loading={idx === 0 ? 'eager' : 'lazy'}
-                            decoding={idx === 0 ? 'sync' : 'async'}
+                            decoding="async"
                             className="d-block w-100 home-carousel-img"
-                            alt={`Temple View ${idx + 1}`}
+                            alt={slide.alt}
                           />
                         </div>
                       ))}
                     </div>
+
                     <button
                       className="carousel-control-prev"
                       type="button"
@@ -256,6 +397,17 @@ export default function Home() {
                       <span className="carousel-control-next-icon" aria-hidden="true"></span>
                     </button>
                   </div>
+
+                  {/* Pause / play (WCAG 2.2.2) */}
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-dark rounded-pill position-absolute top-0 end-0 m-2"
+                    style={{ zIndex: 5, opacity: 0.85 }}
+                    onClick={() => setPaused((p) => !p)}
+                    aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
+                  >
+                    <i className={`fas ${paused ? 'fa-play' : 'fa-pause'}`} aria-hidden="true"></i>
+                  </button>
                 </div>
               </AnimatedContent>
             </div>
@@ -263,16 +415,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── TEMPLE FESTIVALS SECTION (COMPACT DESKTOP VIEWPORT) ── */}
-      <section
-        className="home-festivals-section position-relative"
-        style={{
-          background:
-            "linear-gradient(135deg, rgba(30, 10, 4, 0.95) 0%, rgba(95, 18, 6, 0.92) 50%, rgba(30, 10, 4, 0.96) 100%), url('/images/temple/temple-evening.webp') center/cover fixed",
-          borderTop: '2px solid var(--gold)',
-          borderBottom: '2px solid var(--gold)',
-        }}
-      >
+      {/* ── TEMPLE FESTIVALS SECTION ── */}
+      <section className="home-festivals-section position-relative">
         <div className="container position-relative py-4" style={{ zIndex: 2 }}>
           <SectionHeader
             label="Festivals & Celebrations"
@@ -325,8 +469,8 @@ export default function Home() {
 
           <div className="text-center mt-4">
             <Link to="/events" className="btn-hero-primary d-inline-block text-decoration-none">
-              <i className="fas fa-calendar-days me-2"></i>View All Events / മുഴുവൻ ഉത്സവങ്ങളും
-              കാണുക
+              <i className="fas fa-calendar-days me-2" aria-hidden="true"></i>View All Events /{' '}
+              <span lang="ml">മുഴുവൻ ഉത്സവങ്ങളും കാണുക</span>
             </Link>
           </div>
         </div>
@@ -357,7 +501,6 @@ export default function Home() {
                     style={{ maxHeight: '520px', background: '#000', objectFit: 'cover' }}
                   >
                     <source src="/video/video.mp4" type="video/mp4" />
-                    <track kind="captions" srcLang="ml" label="Malayalam" />
                     Your browser does not support the video tag.
                   </video>
                 </div>
@@ -367,7 +510,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── REUSABLE GALLERY PREVIEW SECTION ── */}
+      {/* ── GALLERY PREVIEW SECTION ── */}
       <section className="py-5" id="gallery" style={{ background: '#FFFBF2' }}>
         <div className="container">
           <SectionHeader
@@ -383,7 +526,8 @@ export default function Home() {
 
           <div className="text-center mt-5">
             <Link to="/gallery" className="btn-temple btn btn-lg text-decoration-none">
-              <i className="fas fa-images me-2"></i>View Full Gallery / കൂടുതൽ ചിത്രങ്ങൾ
+              <i className="fas fa-images me-2" aria-hidden="true"></i>View Full Gallery /{' '}
+              <span lang="ml">കൂടുതൽ ചിത്രങ്ങൾ</span>
             </Link>
           </div>
         </div>

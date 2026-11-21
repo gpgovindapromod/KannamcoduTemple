@@ -34,7 +34,7 @@ export default function MemberCard({ name, role, img, phone, highlight = false, 
         <div className="member-contact-action">
           {phone ? (
             <a href={`tel:${phone}`} className="member-phone-btn" title={`Call ${name}`}>
-              <i className="fa fa-phone me-2 text-warning"></i>
+              <i className="fa fa-phone me-2 text-warning" aria-hidden="true"></i>
               {phone.replace('+91', '')}
             </a>
           ) : (

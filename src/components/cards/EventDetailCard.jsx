@@ -23,6 +23,9 @@ export default function EventDetailCard({
             className="event-card-img"
             alt={title}
             loading="lazy"
+            decoding="async"
+            width="600"
+            height="360"
             style={{
               height: '240px',
               objectFit: id.includes('chathayam') ? 'contain' : 'cover',
@@ -86,6 +89,9 @@ export default function EventDetailCard({
               className="event-card-img h-100 w-100"
               alt={title}
               loading="lazy"
+              decoding="async"
+              width="600"
+              height="400"
               style={{
                 minHeight: '270px',
                 objectFit: id.includes('chathayam') || id.includes('samadhi') ? 'contain' : 'cover',

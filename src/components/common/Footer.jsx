@@ -75,7 +75,7 @@ export default function Footer() {
             <div className="col-lg-3 col-md-4">
               <div className="footer-col-title">Contact</div>
               <div className="footer-contact-item">
-                <i className="fas fa-map-marker-alt"></i>
+                <i className="fas fa-map-marker-alt" aria-hidden="true"></i>
                 <span>
                   Kannamcodu, Kottarakara,
                   <br />
@@ -83,7 +83,7 @@ export default function Footer() {
                 </span>
               </div>
               <div className="footer-contact-item">
-                <i className="fas fa-phone-alt"></i>
+                <i className="fas fa-phone-alt" aria-hidden="true"></i>
                 <span className="d-flex flex-column gap-2">
                   <a
                     href={buildTelLink(TEMPLE_INFO.phones[0].raw)}
@@ -100,7 +100,7 @@ export default function Footer() {
                 </span>
               </div>
               <div className="footer-contact-item">
-                <i className="fas fa-envelope"></i>
+                <i className="fas fa-envelope" aria-hidden="true"></i>
                 <span>
                   <a
                     href={`mailto:${TEMPLE_INFO.email}`}
@@ -111,7 +111,7 @@ export default function Footer() {
                 </span>
               </div>
               <div className="footer-contact-item">
-                <i className="fas fa-clock"></i>
+                <i className="fas fa-clock" aria-hidden="true"></i>
                 <span style={{ fontFamily: 'var(--font-malayalam)', fontSize: '0.85rem' }}>
                   {TEMPLE_INFO.darshan.morning.start} – {TEMPLE_INFO.darshan.morning.end}
                   <br />
@@ -134,7 +134,7 @@ export default function Footer() {
                   className="social-icon"
                   title="Facebook"
                 >
-                  <i className="fab fa-facebook-f"></i>
+                  <i className="fab fa-facebook-f" aria-hidden="true"></i>
                 </a>
                 <a
                   href={TEMPLE_INFO.social.instagram}
@@ -143,7 +143,7 @@ export default function Footer() {
                   className="social-icon"
                   title="Instagram"
                 >
-                  <i className="fab fa-instagram"></i>
+                  <i className="fab fa-instagram" aria-hidden="true"></i>
                 </a>
                 <a
                   href={TEMPLE_INFO.social.youtube}
@@ -152,7 +152,7 @@ export default function Footer() {
                   className="social-icon"
                   title="YouTube"
                 >
-                  <i className="fab fa-youtube"></i>
+                  <i className="fab fa-youtube" aria-hidden="true"></i>
                 </a>
                 <a
                   href={buildWhatsAppLink(defaultWhatsAppText)}
@@ -161,7 +161,7 @@ export default function Footer() {
                   className="social-icon"
                   title="WhatsApp"
                 >
-                  <i className="fab fa-whatsapp"></i>
+                  <i className="fab fa-whatsapp" aria-hidden="true"></i>
                 </a>
               </div>
             </div>
@@ -188,7 +188,7 @@ export default function Footer() {
         title="Chat on WhatsApp"
         aria-label="Chat on WhatsApp"
       >
-        <i className="fab fa-whatsapp"></i>
+        <i className="fab fa-whatsapp" aria-hidden="true"></i>
       </a>
     </>
   );

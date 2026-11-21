@@ -17,7 +17,7 @@ export default function DarshanBar() {
             </div>
 
             <div className="darshan-compact-item">
-              <i className="fas fa-sun text-warning me-1"></i>
+              <i className="fas fa-sun text-warning me-1" aria-hidden="true"></i>
               <span className="compact-time-label">രാവിലെ:</span>
               <span className="compact-time-val">5:30 AM – 10:00 AM</span>
             </div>
@@ -25,7 +25,7 @@ export default function DarshanBar() {
             <span className="compact-divider">|</span>
 
             <div className="darshan-compact-item">
-              <i className="fas fa-moon text-warning me-1"></i>
+              <i className="fas fa-moon text-warning me-1" aria-hidden="true"></i>
               <span className="compact-time-label">വൈകുന്നേരം:</span>
               <span className="compact-time-val">5:00 PM – 7:30 PM</span>
             </div>
@@ -41,11 +41,11 @@ export default function DarshanBar() {
       <span className="compact-flame">🪔</span>
       <span className="ticker-label">ക്ഷേത്ര ദർശന സമയം (Darshan Timings):</span>
       <span className="ticker-item">
-        <i className="fas fa-sun text-warning me-1"></i>രാവിലെ <strong>5:30 AM – 10:00 AM</strong>
+        <i className="fas fa-sun text-warning me-1" aria-hidden="true"></i>രാവിലെ <strong>5:30 AM – 10:00 AM</strong>
       </span>
       <span className="ticker-dot">✦</span>
       <span className="ticker-item">
-        <i className="fas fa-moon text-warning me-1"></i>വൈകുന്നേരം{' '}
+        <i className="fas fa-moon text-warning me-1" aria-hidden="true"></i>വൈകുന്നേരം{' '}
         <strong>5:00 PM – 7:30 PM</strong>
       </span>
       <span className="ticker-dot">✦</span>

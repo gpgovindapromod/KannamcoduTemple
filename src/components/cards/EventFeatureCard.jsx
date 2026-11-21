@@ -18,7 +18,7 @@ export default function EventFeatureCard({
     <SpotlightCard className="h-100 rounded-4" spotlightColor="rgba(255, 183, 3, 0.18)">
       <Link className="event-card h-100 text-decoration-none" to={to}>
         <div className="event-icon">
-          <i className={`fas ${icon} text-warning`}></i>
+          <i className={`fas ${icon} text-warning`} aria-hidden="true"></i>
         </div>
         <span className="event-name-mal">{titleMal}</span>
         {titleEng && <span className="event-name-eng">{titleEng}</span>}

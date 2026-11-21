@@ -6,7 +6,7 @@ export default function Lightbox({ image, onClose }) {
   return (
     <div className="lightbox-overlay active" onClick={onClose}>
       <button className="lightbox-close" onClick={onClose} aria-label="Close">
-        <i className="fas fa-times"></i>
+        <i className="fas fa-times" aria-hidden="true"></i>
       </button>
       <img src={image.url} alt={image.captionEng || image.caption} className="lightbox-img" />
       <p className="lightbox-caption">

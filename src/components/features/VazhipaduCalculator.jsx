@@ -123,7 +123,7 @@ export default function VazhipaduCalculator() {
           className="fw-bold mb-3"
           style={{ fontFamily: 'var(--font-heading)', color: 'var(--saffron)' }}
         >
-          <i className="fas fa-hand-holding-heart me-2"></i>പ്രധാന വഴിപാടുകൾ തിരഞ്ഞെടുക്കുക (Click
+          <i className="fas fa-hand-holding-heart me-2" aria-hidden="true"></i>പ്രധാന വഴിപാടുകൾ തിരഞ്ഞെടുക്കുക (Click
           to select):
         </h6>
         <div className="d-flex flex-wrap gap-2">
@@ -135,6 +135,8 @@ export default function VazhipaduCalculator() {
                 type="button"
                 onClick={() => toggleOffering(po.name)}
                 className={`btn btn-sm rounded-pill px-3 py-2 offering-chip ${isSelected ? 'selected' : ''}`}
+                aria-pressed={isSelected}
+                aria-label={`${isSelected ? 'Remove' : 'Select'} offering ${po.name}`}
               >
                 {isSelected ? '✓ ' : '+ '}
                 {po.name}
@@ -163,7 +165,7 @@ export default function VazhipaduCalculator() {
               rel="noopener noreferrer"
               className="btn btn-success rounded-pill px-4 py-2 fw-bold"
             >
-              <i className="fab fa-whatsapp me-2"></i>വാട്ട്‌സ്ആപ്പിൽ അന്വേഷിക്കുക
+              <i className="fab fa-whatsapp me-2" aria-hidden="true"></i>വാട്ട്‌സ്ആപ്പിൽ അന്വേഷിക്കുക
             </a>
           </div>
         </div>

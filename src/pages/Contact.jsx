@@ -2,10 +2,16 @@ import React, { useState } from 'react';
 import PageHero from '../components/common/PageHero';
 import DarshanBar from '../components/features/DarshanBar';
 import SectionHeader from '../components/common/SectionHeader';
+import usePageMeta from '../hooks/usePageMeta';
 import { TEMPLE_INFO } from '../utils/constants';
 import { buildWhatsAppLink, buildTelLink } from '../utils/helpers';
 
 export default function Contact() {
+  usePageMeta(
+    'Contact Us & Location Map | Kannamcodu Sree Subrahmanya Swami Temple',
+    'Get in touch with Kannamcodu Sree Subrahmanya Swami Temple, Vettikkavala, Kottarakkara. Phone helpline, WhatsApp, email, and Google Maps directions.'
+  );
+
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
 
@@ -51,7 +57,7 @@ export default function Contact() {
 
               <div className="contact-info-item">
                 <div className="contact-icon-wrap">
-                  <i className="fas fa-map-marker-alt"></i>
+                  <i className="fas fa-map-marker-alt" aria-hidden="true"></i>
                 </div>
                 <div className="contact-info-text">
                   <strong>Address / വിലാസം</strong>
@@ -61,7 +67,7 @@ export default function Contact() {
 
               <div className="contact-info-item">
                 <div className="contact-icon-wrap">
-                  <i className="fas fa-phone-alt"></i>
+                  <i className="fas fa-phone-alt" aria-hidden="true"></i>
                 </div>
                 <div className="contact-info-text">
                   <strong>Phone / ഫോൺ</strong>
@@ -83,7 +89,7 @@ export default function Contact() {
 
               <div className="contact-info-item">
                 <div className="contact-icon-wrap">
-                  <i className="fas fa-envelope"></i>
+                  <i className="fas fa-envelope" aria-hidden="true"></i>
                 </div>
                 <div className="contact-info-text">
                   <strong>Email</strong>
@@ -98,7 +104,7 @@ export default function Contact() {
 
               <div className="contact-info-item">
                 <div className="contact-icon-wrap">
-                  <i className="fas fa-clock"></i>
+                  <i className="fas fa-clock" aria-hidden="true"></i>
                 </div>
                 <div className="contact-info-text">
                   <strong>Darshan Timings / ദർശന സമയം</strong>
@@ -115,7 +121,7 @@ export default function Contact() {
                   className="contact-icon-wrap"
                   style={{ background: 'linear-gradient(135deg,#25D366,#128C7E)' }}
                 >
-                  <i className="fab fa-whatsapp"></i>
+                  <i className="fab fa-whatsapp" aria-hidden="true"></i>
                 </div>
                 <div className="contact-info-text">
                   <strong>WhatsApp Helpline</strong>
@@ -138,7 +144,7 @@ export default function Contact() {
                 className="contact-form-card shadow-sm p-4 p-md-5 rounded-4 bg-white border"
                 style={{ borderColor: 'var(--border-gold)' }}
               >
-                <h4
+                <h2
                   style={{
                     fontFamily: 'var(--font-heading)',
                     color: 'var(--dark-brown)',
@@ -146,14 +152,14 @@ export default function Contact() {
                     fontSize: '1.15rem',
                   }}
                 >
-                  <i className="fas fa-paper-plane text-warning me-2"></i>Send a Message / സന്ദേശം
+                  <i className="fas fa-paper-plane text-warning me-2" aria-hidden="true"></i>Send a Message / സന്ദേശം
                   അയക്കുക
-                </h4>
+                </h2>
 
                 {submitted ? (
                   <div className="alert alert-success p-4 rounded-3 text-center">
                     <h5>
-                      <i className="fas fa-check-circle me-2"></i>നന്ദി! സന്ദേശം ലഭിച്ചു.
+                      <i className="fas fa-check-circle me-2" aria-hidden="true"></i>നന്ദി! സന്ദേശം ലഭിച്ചു.
                     </h5>
                     <p className="mb-0">
                       Your message has been sent successfully. We will get back to you shortly.
@@ -208,7 +214,7 @@ export default function Contact() {
                       </div>
                       <div className="col-12">
                         <button type="submit" className="btn-temple btn w-100 py-3">
-                          <i className="fas fa-paper-plane me-2"></i>Send Message
+                          <i className="fas fa-paper-plane me-2" aria-hidden="true"></i>Send Message
                         </button>
                       </div>
                     </div>

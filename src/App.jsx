@@ -1,14 +1,14 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 
 import Navbar from './components/common/Navbar';
 import Footer from './components/common/Footer';
 import ScrollToTopButton from './components/common/ScrollToTopButton';
 import FestivalCountdown from './components/features/FestivalCountdown';
-import SplashScreen from './components/features/SplashScreen';
 import Home from './pages/Home';
 import { safeStorage } from './utils/helpers';
 
+const SplashScreen = lazy(() => import('./components/features/SplashScreen'));
 const Events = lazy(() => import('./pages/Events'));
 const Committee = lazy(() => import('./pages/Committee'));
 const Pooja = lazy(() => import('./pages/Pooja'));
@@ -55,14 +55,19 @@ export default function App() {
     return !safeStorage.get('temple_splash_seen', null, true);
   });
 
-  const handleSplashFinish = () => {
+  // Stable reference: an inline function would reset the splash timers on every App re-render
+  const handleSplashFinish = useCallback(() => {
     safeStorage.set('temple_splash_seen', 'true', true);
     setShowSplash(false);
-  };
+  }, []);
 
   return (
     <>
-      {showSplash && <SplashScreen onFinish={handleSplashFinish} />}
+      {showSplash && (
+        <Suspense fallback={null}>
+          <SplashScreen onFinish={handleSplashFinish} />
+        </Suspense>
+      )}
 
       <div className="app-container">
         <ScrollToTop />

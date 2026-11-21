@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { TEMPLE_INFO } from '../../utils/constants';
+import { buildTelLink } from '../../utils/helpers';
 
 export default function Navbar() {
   const [eventsDropdownOpen, setEventsDropdownOpen] = useState(false);
@@ -65,7 +67,7 @@ export default function Navbar() {
                 to="/"
                 onClick={() => setNavExpanded(false)}
               >
-                <i className="fas fa-home me-2 d-lg-none text-warning"></i>Home
+                <i className="fas fa-home me-2 d-lg-none text-warning" aria-hidden="true"></i>Home
               </Link>
             </li>
 
@@ -85,7 +87,7 @@ export default function Navbar() {
                 }}
                 aria-expanded={eventsDropdownOpen}
               >
-                <i className="fas fa-calendar-star me-2 d-lg-none text-warning"></i>Events
+                <i className="fas fa-calendar-star me-2 d-lg-none text-warning" aria-hidden="true"></i>Events
               </a>
               <ul className={`dropdown-menu ${eventsDropdownOpen ? 'show' : ''}`}>
                 <li>
@@ -97,7 +99,7 @@ export default function Navbar() {
                       setNavExpanded(false);
                     }}
                   >
-                    <i className="fas fa-star me-2 text-warning"></i>Yearly Events / വാർഷിക
+                    <i className="fas fa-star me-2 text-warning" aria-hidden="true"></i>Yearly Events / വാർഷിക
                     ഉത്സവങ്ങൾ
                   </Link>
                 </li>
@@ -110,7 +112,7 @@ export default function Navbar() {
                       setNavExpanded(false);
                     }}
                   >
-                    <i className="fas fa-calendar-days me-2 text-warning"></i>Monthly Events / മാസ
+                    <i className="fas fa-calendar-days me-2 text-warning" aria-hidden="true"></i>Monthly Events / മാസ
                     പൂജകൾ
                   </Link>
                 </li>
@@ -123,7 +125,7 @@ export default function Navbar() {
                 to="/committee"
                 onClick={() => setNavExpanded(false)}
               >
-                <i className="fas fa-users me-2 d-lg-none text-warning"></i>Committee Members
+                <i className="fas fa-users me-2 d-lg-none text-warning" aria-hidden="true"></i>Committee Members
               </Link>
             </li>
 
@@ -143,7 +145,7 @@ export default function Navbar() {
                 }}
                 aria-expanded={poojaDropdownOpen}
               >
-                <i className="fas fa-om me-2 d-lg-none text-warning"></i>Pooja & Vazhipadu
+                <i className="fas fa-om me-2 d-lg-none text-warning" aria-hidden="true"></i>Pooja & Vazhipadu
               </a>
               <ul className={`dropdown-menu ${poojaDropdownOpen ? 'show' : ''}`}>
                 <li>
@@ -155,7 +157,7 @@ export default function Navbar() {
                       setNavExpanded(false);
                     }}
                   >
-                    <i className="fas fa-clock me-2 text-warning"></i>Pooja Chart / നിത്യ പൂജാ ക്രമം
+                    <i className="fas fa-clock me-2 text-warning" aria-hidden="true"></i>Pooja Chart / നിത്യ പൂജാ ക്രമം
                   </Link>
                 </li>
                 <li>
@@ -167,7 +169,7 @@ export default function Navbar() {
                       setNavExpanded(false);
                     }}
                   >
-                    <i className="fas fa-hand-holding-heart me-2 text-warning"></i>Vazhipadu List /
+                    <i className="fas fa-hand-holding-heart me-2 text-warning" aria-hidden="true"></i>Vazhipadu List /
                     വഴിപാട് വിവരങ്ങൾ
                   </Link>
                 </li>
@@ -180,7 +182,7 @@ export default function Navbar() {
                 to="/gallery"
                 onClick={() => setNavExpanded(false)}
               >
-                <i className="fas fa-images me-2 d-lg-none text-warning"></i>Gallery
+                <i className="fas fa-images me-2 d-lg-none text-warning" aria-hidden="true"></i>Gallery
               </Link>
             </li>
             <li className="nav-item">
@@ -189,12 +191,16 @@ export default function Navbar() {
                 to="/contact"
                 onClick={() => setNavExpanded(false)}
               >
-                <i className="fas fa-envelope me-2 d-lg-none text-warning"></i>Contact Us
+                <i className="fas fa-envelope me-2 d-lg-none text-warning" aria-hidden="true"></i>Contact Us
               </Link>
             </li>
             <li className="nav-item ms-lg-2 mt-2 mt-lg-0">
-              <a className="btn-pooja-nav btn w-100 text-center" href="tel:+919074439789">
-                <i className="fas fa-phone-alt me-2"></i>9446332498
+              <a
+                className="btn-pooja-nav btn w-100 text-center"
+                href={buildTelLink(TEMPLE_INFO.phones[0].raw)}
+              >
+                <i className="fas fa-phone-alt me-2" aria-hidden="true"></i>
+                {TEMPLE_INFO.phones[0].display}
               </a>
             </li>
           </ul>
