@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useLocation } from 'react-router-dom';
 import { VAZHIPADU_DATA, VAZHIPADU_CATEGORIES, POOJA_TIMETABLE } from '../data/templeData';
 import { TEMPLE_INFO } from '../utils/constants';
@@ -7,9 +7,8 @@ import PageHero from '../components/common/PageHero';
 import DarshanBar from '../components/features/DarshanBar';
 import SectionHeader from '../components/common/SectionHeader';
 import SpotlightCard from '../components/common/reactbits/SpotlightCard';
+import VazhipaduCalculator from '../components/features/VazhipaduCalculator';
 import usePageMeta from '../hooks/usePageMeta';
-
-const VazhipaduCalculator = lazy(() => import('../components/features/VazhipaduCalculator'));
 
 const headingStyle = {
   fontFamily: 'var(--font-heading)',
@@ -60,8 +59,8 @@ export default function Pooja() {
     if (!location.hash) return;
     const el = document.getElementById(location.hash.slice(1));
     if (!el) return;
-    const t = setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
-    return () => clearTimeout(t);
+    const raf = requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    return () => cancelAnimationFrame(raf);
   }, [location.hash, location.pathname]);
 
   // Keeps each offering's real number (1..N) even when filtered
@@ -117,9 +116,7 @@ export default function Pooja() {
 
           {/* Section 2: Offering Planner & Vazhipadu List */}
           <div id="vazhipadu">
-            <Suspense fallback={<div className="text-center py-4 text-muted">വഴിപാട് കാൽക്കുലേറ്റർ ലോഡ് ചെയ്യുന്നു...</div>}>
-              <VazhipaduCalculator />
-            </Suspense>
+            <VazhipaduCalculator />
 
             <div className="mt-5 mb-4">
               <SectionHeader

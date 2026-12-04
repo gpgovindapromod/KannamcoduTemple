@@ -28,10 +28,10 @@ export default function Events() {
   useEffect(() => {
     if (!location.hash) return;
     const hash = location.hash.slice(1);
-    const t = setTimeout(() => {
+    const raf = requestAnimationFrame(() => {
       document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 200);
-    return () => clearTimeout(t);
+    });
+    return () => cancelAnimationFrame(raf);
   }, [location.hash, activeTab]);
 
   return (
@@ -83,7 +83,7 @@ export default function Events() {
               subtitle="മഹാ തൈപ്പൂയം ഉൾപ്പെടെയുള്ള ഭക്തിസാന്ദ്രമായ ആട്ടവിശേഷങ്ങളുടെ വിശദ വിവരങ്ങൾ"
             />
 
-            {EVENTS_DATA.yearly.map((evt) => (
+            {EVENTS_DATA.yearly.map((evt, idx) => (
               <EventDetailCard
                 key={evt.id}
                 id={evt.id}
@@ -93,6 +93,7 @@ export default function Events() {
                 images={evt.images}
                 paragraphs={evt.paragraphs}
                 layout="horizontal"
+                priority={idx === 0}
               />
             ))}
           </div>
@@ -108,7 +109,7 @@ export default function Events() {
             />
 
             <div className="row g-4">
-              {EVENTS_DATA.monthly.map((m) => (
+              {EVENTS_DATA.monthly.map((m, idx) => (
                 <div key={m.id} className="col-md-6 col-lg-4">
                   <EventDetailCard
                     id={m.id}
@@ -117,6 +118,7 @@ export default function Events() {
                     images={m.images}
                     desc={m.desc}
                     layout="vertical"
+                    priority={idx === 0}
                   />
                 </div>
               ))}

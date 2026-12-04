@@ -19,7 +19,7 @@ export default function Committee() {
       <PageHero
         title="Committee Members"
         subtitle="ക്ഷേത്ര ഭരണ സമിതി അംഗങ്ങളും തന്ത്രിയും"
-        bgImage="/images/temple/temple-main.jpg"
+        bgImage="/images/intro.webp"
       />
 
       <DarshanBar />

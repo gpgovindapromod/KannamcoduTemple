@@ -15,7 +15,7 @@ export default function PrivacyPolicy() {
       <PageHero
         title="Privacy Policy & Disclaimers"
         subtitle="സ്വകാര്യതാ നയവും വിവരങ്ങളും"
-        bgImage="/images/temple/temple-front.jpg"
+        bgImage="/images/temple/temple-front.webp"
       />
       <DarshanBar />
 

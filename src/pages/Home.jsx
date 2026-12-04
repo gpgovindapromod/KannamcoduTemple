@@ -57,7 +57,7 @@ function LazyOnView({ children, minHeight = 700 }) {
           io.disconnect();
         }
       },
-      { rootMargin: '300px' }
+      { rootMargin: '600px' }
     );
     io.observe(el);
     return () => io.disconnect();

@@ -6,15 +6,15 @@ import Footer from './components/common/Footer';
 import ScrollToTopButton from './components/common/ScrollToTopButton';
 import FestivalCountdown from './components/features/FestivalCountdown';
 import Home from './pages/Home';
+import Events from './pages/Events';
+import Committee from './pages/Committee';
+import Pooja from './pages/Pooja';
+import Gallery from './pages/Gallery';
+import Contact from './pages/Contact';
+import PrivacyPolicy from './pages/PrivacyPolicy';
 import { safeStorage } from './utils/helpers';
 
 const SplashScreen = lazy(() => import('./components/features/SplashScreen'));
-const Events = lazy(() => import('./pages/Events'));
-const Committee = lazy(() => import('./pages/Committee'));
-const Pooja = lazy(() => import('./pages/Pooja'));
-const Gallery = lazy(() => import('./pages/Gallery'));
-const Contact = lazy(() => import('./pages/Contact'));
-const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -26,20 +26,6 @@ function ScrollToTop() {
   }, [pathname, hash]);
 
   return null;
-}
-
-function PageFallback() {
-  return (
-    <div
-      className="page-loading-fallback d-flex justify-content-center align-items-center"
-      role="status"
-      aria-label="Loading page"
-    >
-      <div className="spinner-border text-warning">
-        <span className="visually-hidden">Loading...</span>
-      </div>
-    </div>
-  );
 }
 
 export default function App() {
@@ -75,17 +61,15 @@ export default function App() {
         <Navbar />
 
         <main className="app-main">
-          <Suspense fallback={<PageFallback />}>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/events" element={<Events />} />
-              <Route path="/committee" element={<Committee />} />
-              <Route path="/pooja" element={<Pooja />} />
-              <Route path="/gallery" element={<Gallery />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-            </Routes>
-          </Suspense>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/events" element={<Events />} />
+            <Route path="/committee" element={<Committee />} />
+            <Route path="/pooja" element={<Pooja />} />
+            <Route path="/gallery" element={<Gallery />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          </Routes>
         </main>
 
         <Footer />
