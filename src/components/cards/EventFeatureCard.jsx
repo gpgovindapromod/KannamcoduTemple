@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import SpotlightCard from '../common/reactbits/SpotlightCard';
 
@@ -16,14 +15,26 @@ export default function EventFeatureCard({
 }) {
   return (
     <SpotlightCard className="h-100 rounded-4" spotlightColor="rgba(255, 183, 3, 0.18)">
-      <Link className="event-card h-100 text-decoration-none" to={to}>
+      <Link
+        className="event-card h-100 text-decoration-none"
+        to={to}
+        aria-label={titleEng || titleMal}
+      >
         <div className="event-icon">
           <i className={`fas ${icon} text-warning`} aria-hidden="true"></i>
         </div>
-        <span className="event-name-mal">{titleMal}</span>
+        <span className="event-name-mal" lang="ml">
+          {titleMal}
+        </span>
         {titleEng && <span className="event-name-eng">{titleEng}</span>}
-        <p className="event-desc">{desc}</p>
-        {badgeText && <span className="event-badge">{badgeText}</span>}
+        <p className="event-desc" lang="ml">
+          {desc}
+        </p>
+        {badgeText && (
+          <span className="event-badge" lang="ml">
+            {badgeText}
+          </span>
+        )}
       </Link>
     </SpotlightCard>
   );

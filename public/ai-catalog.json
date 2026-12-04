@@ -2,14 +2,14 @@
   "specVersion": "1.0",
   "host": {
     "displayName": "Vettikkavala Kannamcodu Sree Subrahmanya Swami Temple",
-    "documentationUrl": "https://kannamkodutemple.netlify.app/privacy-policy"
+    "documentationUrl": "https://kannamcodu-temple.vercel.app/privacy-policy"
   },
   "entries": [
     {
       "identifier": "urn:air:kannamkodutemple.netlify.app:services:pooja-vazhipadu",
       "displayName": "Pooja and Vazhipadu List",
       "type": "application/ai-catalog+json",
-      "url": "https://kannamkodutemple.netlify.app/pooja",
+      "url": "https://kannamcodu-temple.vercel.app/pooja",
       "description": "Comprehensive list of daily pooja timings, offerings, and vazhipadu booking details at Kannamcodu Temple.",
       "tags": ["pooja", "vazhipadu", "temple", "darshan"],
       "capabilities": ["PoojaSchedule", "OfferingCalculator"],
@@ -22,7 +22,7 @@
       "identifier": "urn:air:kannamkodutemple.netlify.app:services:events-festivals",
       "displayName": "Temple Events & Thaipooyam Mahotsavam",
       "type": "application/ai-catalog+json",
-      "url": "https://kannamkodutemple.netlify.app/events",
+      "url": "https://kannamcodu-temple.vercel.app/events",
       "description": "Annual temple festival schedules, Thaipooyam Mahotsavam countdown, and devotional programs.",
       "tags": ["events", "thaipooyam", "kavadi", "festivals"],
       "capabilities": ["FestivalDates", "EventCountdown"],

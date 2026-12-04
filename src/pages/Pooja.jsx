@@ -81,7 +81,7 @@ export default function Pooja() {
       <PageHero
         title="Pooja Schedule & Vazhipadu List"
         subtitle="നിത്യ പൂജാ ക്രമവും വഴിപാട് വിവരങ്ങളും"
-        bgImage="/images/temple/temple-evening.jpg"
+        bgImage="/images/temple/temple-evening.webp"
       />
 
       <DarshanBar />

@@ -1,5 +1,3 @@
-import React from 'react';
-
 /**
  * Reusable EventDetailCard Component
  * Renders full festival descriptions with badge, image, and Malayalam paragraphs.
@@ -13,7 +11,12 @@ export default function EventDetailCard({
   paragraphs = [],
   desc,
   layout = 'horizontal', // 'horizontal' (row) or 'vertical' (col)
+  priority = false, // true for above-the-fold cards (eager + high fetch priority)
 }) {
+  const imgAlt = eng || title;
+  const imgLoading = priority ? 'eager' : 'lazy';
+  const imgPriority = priority ? 'high' : undefined;
+
   if (layout === 'vertical') {
     return (
       <div className="event-detail-card h-100" id={id}>
@@ -21,11 +24,12 @@ export default function EventDetailCard({
           <img
             src={images[0]}
             className="event-card-img"
-            alt={title}
-            loading="lazy"
+            alt={imgAlt}
+            loading={imgLoading}
+            fetchPriority={imgPriority}
             decoding="async"
             width="600"
-            height="360"
+            height="240"
             style={{
               height: '240px',
               objectFit: id.includes('chathayam') ? 'contain' : 'cover',
@@ -37,6 +41,7 @@ export default function EventDetailCard({
         <div className="card-body p-4">
           <div className="d-flex justify-content-between align-items-center mb-1 flex-wrap gap-2">
             <h3
+              lang="ml"
               style={{
                 fontFamily: 'var(--font-malayalam)',
                 color: 'var(--dark-brown)',
@@ -46,11 +51,15 @@ export default function EventDetailCard({
             >
               {title}
             </h3>
-            {badge && <span className="badge bg-danger rounded-pill px-3 py-1">{badge}</span>}
+            {badge && (
+              <span lang="ml" className="badge bg-danger rounded-pill px-3 py-1">
+                {badge}
+              </span>
+            )}
           </div>
           {eng && (
             <div
-              className="eng mb-2"
+              className="mb-2"
               style={{
                 color: 'var(--saffron-dark)',
                 fontSize: '0.84rem',
@@ -63,6 +72,7 @@ export default function EventDetailCard({
           )}
           {desc && (
             <p
+              lang="ml"
               style={{
                 fontFamily: 'var(--font-malayalam)',
                 lineHeight: '1.85',
@@ -87,8 +97,9 @@ export default function EventDetailCard({
             <img
               src={images[0]}
               className="event-card-img h-100 w-100"
-              alt={title}
-              loading="lazy"
+              alt={imgAlt}
+              loading={imgLoading}
+              fetchPriority={imgPriority}
               decoding="async"
               width="600"
               height="400"
@@ -104,6 +115,7 @@ export default function EventDetailCard({
           <div className="card-body p-4">
             <div className="d-flex justify-content-between align-items-center mb-1 flex-wrap gap-2">
               <h3
+                lang="ml"
                 className="mb-0"
                 style={{
                   fontFamily: 'var(--font-malayalam)',
@@ -113,11 +125,15 @@ export default function EventDetailCard({
               >
                 {title}
               </h3>
-              {badge && <span className="badge bg-danger rounded-pill px-3 py-2">{badge}</span>}
+              {badge && (
+                <span lang="ml" className="badge bg-danger rounded-pill px-3 py-2">
+                  {badge}
+                </span>
+              )}
             </div>
             {eng && (
               <div
-                className="eng mb-3"
+                className="mb-3"
                 style={{
                   color: 'var(--saffron-dark)',
                   fontSize: '0.88rem',
@@ -131,6 +147,7 @@ export default function EventDetailCard({
             {paragraphs.map((p, idx) => (
               <p
                 key={idx}
+                lang="ml"
                 style={{
                   fontFamily: 'var(--font-malayalam)',
                   lineHeight: '1.9',

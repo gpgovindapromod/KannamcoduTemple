@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kannamkodutemple.netlify.app/sitemap.xml
+Sitemap: https://kannamcodu-temple.vercel.app/sitemap.xml

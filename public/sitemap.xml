@@ -1,43 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://kannamkodutemple.netlify.app/</loc>
+    <loc>https://kannamcodu-temple.vercel.app/</loc>
     <lastmod>2026-11-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://kannamkodutemple.netlify.app/events</loc>
+    <loc>https://kannamcodu-temple.vercel.app/events</loc>
     <lastmod>2026-11-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kannamkodutemple.netlify.app/pooja</loc>
+    <loc>https://kannamcodu-temple.vercel.app/pooja</loc>
     <lastmod>2026-11-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kannamkodutemple.netlify.app/committee</loc>
+    <loc>https://kannamcodu-temple.vercel.app/committee</loc>
     <lastmod>2026-11-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://kannamkodutemple.netlify.app/gallery</loc>
+    <loc>https://kannamcodu-temple.vercel.app/gallery</loc>
     <lastmod>2026-11-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://kannamkodutemple.netlify.app/contact</loc>
+    <loc>https://kannamcodu-temple.vercel.app/contact</loc>
     <lastmod>2026-11-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://kannamkodutemple.netlify.app/privacy-policy</loc>
+    <loc>https://kannamcodu-temple.vercel.app/privacy-policy</loc>
     <lastmod>2026-11-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>

@@ -77,10 +77,10 @@ function IdleMount({ children }) {
   useEffect(() => {
     let id;
     if ('requestIdleCallback' in window) {
-      id = window.requestIdleCallback(() => setReady(true), { timeout: 2500 });
+      id = window.requestIdleCallback(() => setReady(true), { timeout: 1500 });
       return () => window.cancelIdleCallback(id);
     }
-    id = setTimeout(() => setReady(true), 1200);
+    id = setTimeout(() => setReady(true), 800);
     return () => clearTimeout(id);
   }, []);
 
@@ -497,6 +497,8 @@ export default function Home() {
                     className="w-100 rounded-3"
                     controls
                     preload="none"
+                    width="1280"
+                    height="720"
                     poster="/images/video-poster.webp"
                     style={{ maxHeight: '520px', background: '#000', objectFit: 'cover' }}
                   >

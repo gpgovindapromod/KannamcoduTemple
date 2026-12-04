@@ -6,14 +6,14 @@ const triggerConfetti = (opts) => {
   if (!confettiPromise) {
     confettiPromise = import('canvas-confetti').then((m) => m.default || m);
   }
-  confettiPromise.then((confetti) => confetti(opts)).catch(() => {});
+  confettiPromise.then((confetti) => confetti(opts)).catch(() => { });
 };
 
 /** Interactive devotion hub: canvas 2.5D Vel/lotus, aarti, bell, pushpanjali, chant counter. */
 export default function InteractiveDevotion() {
   const [flowerCount, setFlowerCount] = useState(0);
   const [isAartiActive, setIsAartiActive] = useState(false);
-  const [mantraChants, setMantraChants] = useState(108);
+  const [mantraChants, setMantraChants] = useState(0);
   const [bellRinging, setBellRinging] = useState(false);
   const [lampsLit, setLampsLit] = useState([true, true, true, false, false]);
 
@@ -36,7 +36,7 @@ export default function InteractiveDevotion() {
       if (!bellAudioRef.current) bellAudioRef.current = new Audio('/audio/temple-bell.mp3');
       const a = bellAudioRef.current;
       a.currentTime = 0;
-      a.play()?.catch(() => {});
+      a.play()?.catch(() => { });
     } catch {
       /* ignore */
     }
@@ -113,6 +113,21 @@ export default function InteractiveDevotion() {
       spread: 40,
       colors: ['#FFE082', '#FFA000', '#FF6F00'],
       origin: { y: 0.7 },
+    });
+  };
+
+  const handleChant = () => {
+    setMantraChants((prev) => {
+      const next = prev >= 108 ? 1 : prev + 1;
+      if (next === 108) {
+        triggerConfetti({
+          particleCount: 50,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ['#FFD700', '#FFA500', '#FF4500', '#FFF8DC'],
+        });
+      }
+      return next;
     });
   };
 
@@ -611,9 +626,8 @@ export default function InteractiveDevotion() {
           </button>
           <button
             onClick={toggleAarti}
-            className={`btn rounded-pill px-3 py-2 fw-bold shadow w-100 flex-sm-grow-1 ${
-              isAartiActive ? 'btn-danger' : 'btn-outline-warning'
-            }`}
+            className={`btn rounded-pill px-3 py-2 fw-bold shadow w-100 flex-sm-grow-1 ${isAartiActive ? 'btn-danger' : 'btn-outline-warning'
+              }`}
             style={{
               ...(isAartiActive ? {} : { background: 'rgba(20,5,2,0.65)', color: '#FFD700' }),
               fontSize: '0.88rem',
@@ -623,9 +637,8 @@ export default function InteractiveDevotion() {
           </button>
           <button
             onClick={ringBell}
-            className={`btn btn-outline-light rounded-pill px-3 py-2 fw-bold shadow w-100 flex-sm-grow-1 ${
-              bellRinging ? 'active' : ''
-            }`}
+            className={`btn btn-outline-light rounded-pill px-3 py-2 fw-bold shadow w-100 flex-sm-grow-1 ${bellRinging ? 'active' : ''
+              }`}
             style={{
               background: 'rgba(20,5,2,0.65)',
               fontSize: '0.88rem',
@@ -692,12 +705,12 @@ export default function InteractiveDevotion() {
             <div className="d-flex align-items-center justify-content-center gap-3 my-2">
               <span style={{ fontSize: '1.8rem', color: 'var(--gold-light)' }}>🕉️</span>
               <span className="fs-3 fw-bold font-monospace" style={{ color: '#FFF2CE' }}>
-                {mantraChants}
+                {mantraChants} <span className="fs-6 fw-normal text-white-50">/ 108</span>
               </span>
               <button
                 className="btn btn-warning rounded-pill px-4 fw-bold"
                 style={{ background: 'var(--gradient-saffron)', border: 'none', color: '#fff' }}
-                onClick={() => setMantraChants((prev) => prev + 1)}
+                onClick={handleChant}
               >
                 +1 ജപിക്കുക
               </button>

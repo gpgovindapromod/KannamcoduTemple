@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function PageHero({ title, subtitle, bgImage = '/images/temple/temple-hero.jpg' }) {
+export default function PageHero({ title, subtitle, bgImage = '/images/temple/temple-hero.webp' }) {
   return (
     <div
       className="page-hero"

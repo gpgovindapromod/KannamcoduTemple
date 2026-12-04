@@ -11,7 +11,7 @@ export const COMMITTEE_DATA = {
     nameMal: 'കേശവർ ഹരികുമാർ',
     role: 'ക്ഷേത്രം തന്ത്രി (Chief Priest / Tantri)',
     phone: '',
-    img: '/images/committee/tharndri-harikumar.jpg',
+    img: '/images/committee/tharndri-harikumar.webp',
   },
   executives: [
     {
@@ -20,7 +20,7 @@ export const COMMITTEE_DATA = {
       nameMal: 'എ. കിഷോർ',
       role: 'President / പ്രസിഡന്റ്',
       phone: '',
-      img: '/images/committee/kishore.jpg',
+      img: '/images/committee/kishore.webp',
     },
     {
       id: 'c2',
@@ -36,7 +36,7 @@ export const COMMITTEE_DATA = {
       nameMal: 'ബി. ശശിധരൻ',
       role: 'Secretary / സെക്രട്ടറി',
       phone: '+919446332498',
-      img: '/images/committee/sasi.jpg',
+      img: '/images/committee/sasi.webp',
     },
     {
       id: 'c4',
@@ -44,7 +44,7 @@ export const COMMITTEE_DATA = {
       nameMal: 'ലിജു വി',
       role: 'Union Representative / യൂണിയൻ പ്രതിനിധി',
       phone: '+918289812193',
-      img: '/images/committee/liju.jpg',
+      img: '/images/committee/liju.webp',
     },
   ],
   members: [
@@ -70,7 +70,7 @@ export const COMMITTEE_DATA = {
       nameMal: 'ജി. മോഹനൻ',
       role: 'സമിതി അംഗം (Member)',
       phone: '+919961819314',
-      img: '/images/committee/mohanan.jpg',
+      img: '/images/committee/mohanan.webp',
     },
     {
       id: 'c8',
@@ -94,7 +94,7 @@ export const COMMITTEE_DATA = {
       nameMal: 'എൻ. സുരേഷ്',
       role: 'സമിതി അംഗം (Member)',
       phone: '+919747185899',
-      img: '/images/committee/n-suresh.jpg',
+      img: '/images/committee/n-suresh.webp',
     },
     {
       id: 'c11',
@@ -307,7 +307,7 @@ export const GALLERY_DATA = [
   },
   {
     id: 'g13',
-    url: '/images/temple/temple-evening.jpg',
+    url: '/images/temple/temple-evening.webp',
     caption: 'ക്ഷേത്ര ദീപക്കാഴ്ച',
     captionEng: 'Temple Evening Illumination',
     category: 'temple',
@@ -321,7 +321,7 @@ export const GALLERY_DATA = [
   },
   {
     id: 'g15',
-    url: '/images/temple/temple-aerial.jpg',
+    url: '/images/temple/temple-aerial.webp',
     caption: 'മഹാ ഉത്സവ വേദി',
     captionEng: 'Temple Festival Arena',
     category: 'temple',
@@ -354,7 +354,7 @@ export const EVENTS_DATA = {
       badge: 'തുലാമാസം',
       eng: 'Skanda Shashti Vrutham & Festival',
       month: 'തുലാമാസം',
-      images: ['/images/events/skanda-shasti.jpg'],
+      images: ['/images/events/skanda-shasti.webp'],
       paragraphs: [
         'സ്കന്ദഷഷ്ഠി വ്രതം ശ്രീ സുബ്രഹ്മണ്യസ്വാമിയുടെ യുദ്ധവിജയത്തിനായി ആചരിക്കപ്പെടുന്ന മുഖ്യ ആരാധനയാണ്. സത്യധർമ്മാദികളെ നശിപ്പിച്ച് ദേവേന്ദ്രാദി ദേവന്മാരെ സ്ഥാനഭ്രഷ്ടരാക്കി അശാന്തി വിതച്ച താരകാസുര ശൂരപദ്മാസുര നിഗ്രഹത്തിനായി തിരു അവതാരം ചെയ്തതാണ് ശ്രീ സുബ്രഹ്മണ്യസ്വാമി.',
         'ഭഗവാന്റെ യുദ്ധവിജയത്തിനായി മാതാവായ പാർവതി ദേവി അനുഷ്ഠിച്ച 6 ദിവസത്തെ വ്രതമാണ് സ്കന്ദഷഷ്ഠി വ്രതമായി ആചരിച്ചു വരുന്നത്. കണ്ണങ്കോട് ക്ഷേത്രത്തിൽ ഷഷ്ഠി വ്രതവും കാവടി അഭിഷേകങ്ങളും പായസ നിവേദ്യങ്ങളുമായി അതിവിപുലമായി സ്കന്ദഷഷ്ഠി ആഘോഷിക്കുന്നു.',
@@ -366,7 +366,7 @@ export const EVENTS_DATA = {
       badge: 'ചിങ്ങമാസം',
       eng: 'Vinayaka Chathurthi Mahotsavam',
       month: 'ചിങ്ങമാസം',
-      images: ['/images/events/vinayaka-chathurthi.jpg'],
+      images: ['/images/events/vinayaka-chathurthi.webp'],
       paragraphs: [
         'കണ്ണംകോട് ശ്രീ സുബ്രഹ്മണ്യസ്വാമി ക്ഷേത്രത്തിലെ ആട്ടവിശേഷങ്ങളിൽ അതിപ്രാധാന്യമേറിയ ദിവസങ്ങളിൽ ഒന്നാണ് വിനായക ചതുർത്ഥി. നൂറുകണക്കിന് നാളികേരത്തിന്റെ അഷ്ടദ്രവ്യ മഹാഗണപതിഹോമമാണ് അന്നേദിവസം അതിരാവിലെ മുതൽ നടക്കുക.',
         'സർവ്വ വിഘ്ന നിവാരണത്തിനും ഗണപതി ഭഗവാന്റെ അനുഗ്രഹ ആശിസ്സുകൾ ലഭിക്കുന്നതിനും വേണ്ടി ധാരാളം ഭക്തജനങ്ങൾ അന്നേദിവസം ക്ഷേത്രത്തിൽ എത്തി ഗണപതിഹോമത്തിൽ പങ്കെടുക്കുന്നു.',
@@ -378,7 +378,7 @@ export const EVENTS_DATA = {
       badge: '41 ദിവസക്കാലം',
       eng: 'Mandala Chirappu Mahotsavam',
       month: 'വൃശ്ചികം 1 മുതൽ',
-      images: ['/images/events/mandala-chirappu.jpg'],
+      images: ['/images/events/mandala-chirappu.webp'],
       paragraphs: [
         'ശബരിമല തീർത്ഥാടന കാലവുമായി ബന്ധപ്പെട്ട മണ്ഡലച്ചിറപ്പ് മഹോത്സവം വൃശ്ചികം ഒന്നു മുതൽ 41 ദിവസക്കാലം ആഘോഷിച്ചു വരുന്നു. നമ്മുടെ ക്ഷേത്രത്തിലും 41 ദിവസക്കാലം ഭക്തിനിർഭരമായ ദീപാരാധനയും പ്രത്യേക പൂജകളുമായി മണ്ഡല ചിറപ്പ് മഹോത്സവം വിപുലമായി കൊണ്ടാടുന്നു.',
       ],
@@ -389,7 +389,7 @@ export const EVENTS_DATA = {
       badge: 'ചിങ്ങമാസം',
       eng: 'Chathayam Jayanthi',
       month: 'ചിങ്ങമാസം · ചതയം നക്ഷത്രം',
-      images: ['/images/events/chathayam.jpg'],
+      images: ['/images/events/chathayam.webp'],
       paragraphs: [
         'ഭഗവാൻ ശ്രീനാരായണ ഗുരുദേവന്റെ തിരു അവതാര ദിനമാണ് ചിങ്ങമാസത്തിലെ ചതയം നക്ഷത്രം. വിശേഷാൽ പൂജാദി കർമ്മങ്ങളും തിരു ജയന്തി ഘോഷയാത്രയും ശാഖാ കമ്മിറ്റിയുടെ ആഭിമുഖ്യത്തിൽ വലിയ ഭക്തജന പങ്കാളിത്തത്തോടെ നടത്തപ്പെടുന്നു.',
       ],
@@ -400,7 +400,7 @@ export const EVENTS_DATA = {
       badge: 'കന്നി 5',
       eng: 'Maha Samadhi Observance',
       month: 'കന്നിമാസം 5',
-      images: ['/images/events/chathayam.jpg'],
+      images: ['/images/events/chathayam.webp'],
       paragraphs: [
         'ഭഗവാൻ ശ്രീനാരായണ ഗുരുദേവന്റെ മഹാസമാധി ദിനമായ കന്നിമാസം അഞ്ചാം തീയതി ഭക്തിനിർഭരമായി ആചരിച്ചു വരുന്നു. ക്ഷേത്രത്തിൽ ഭക്തജന പങ്കാളിത്തത്തോടെ വിപുലമായ കഞ്ഞി സദ്യയും മഹാസമാധി സമയത്തെ സമാധി പൂജയും നടത്തപ്പെടുന്നു.',
       ],
@@ -412,7 +412,7 @@ export const EVENTS_DATA = {
       title: 'ഷഷ്ഠി വ്രതം',
       eng: 'Monthly Shashti Vrutham',
       recurrence: 'എല്ലാ മാസവും ഷഷ്ഠി തിഥി',
-      images: ['/images/events/shasti.jpg'],
+      images: ['/images/events/shasti.webp'],
       desc: 'വ്രതങ്ങളിൽ ഏറ്റവും ശ്രേഷ്ഠമായ വ്രതമാണ് ഷഷ്ഠിവ്രതം. ഉദ്ദിഷ്ടകാര്യ സിദ്ധിക്കായി ഭക്തജനങ്ങൾ മാസംതോറും അനുഷ്ഠിക്കുന്നു. ക്ഷേത്രദർശനവും ക്ഷേത്രത്തിൽ നിന്ന് ലഭിക്കുന്ന വെള്ള നിവേദ്യം ഉച്ചയ്ക്ക് ഒരു നേരം മാത്രം ഭുജിച്ചും ഭക്തിപൂർവ്വം സുബ്രഹ്മണ്യ ഭജനം നടത്തിയും വ്രതം പൂർത്തിയാക്കുന്നു.',
     },
     {
@@ -420,7 +420,7 @@ export const EVENTS_DATA = {
       title: 'ആയില്യ പൂജ & നൂറും പാലും',
       eng: 'Ayilyam Pooja & Noorum Palum',
       recurrence: 'എല്ലാ മാസവും ആയില്യം നക്ഷത്രം',
-      images: ['/images/events/ayilyam.jpg'],
+      images: ['/images/events/ayilyam.webp'],
       desc: 'സർപ്പദോഷ നിവാരണം നേടി സർവ്വൈശ്വര്യം സിദ്ധിക്കുന്നതിനു വേണ്ടി എല്ലാ മലയാള മാസവും ആയില്യം നക്ഷത്ര ദിവസത്തിൽ ആചരിക്കുന്നു. ആയില്യ പൂജ, നൂറും പാലും എന്നിവയാണ് പ്രധാന വഴിപാടുകൾ.',
     },
     {
@@ -428,7 +428,7 @@ export const EVENTS_DATA = {
       title: 'അഷ്ടദ്രവ്യ മഹാഗണപതിഹോമം',
       eng: 'Maha Ganapathi Homam',
       recurrence: 'എല്ലാ മലയാള മാസവും 1-ാം തീയതി',
-      images: ['/images/events/ganapathi-homam.jpg'],
+      images: ['/images/events/ganapathi-homam.webp'],
       desc: 'എല്ലാ മലയാള മാസവും ഒന്നാം തീയതിതോറും ഭക്തജന പങ്കാളിത്തത്തോടെ നടത്തുന്നു. സർവ്വ വിഘ്ന നിവാരണത്തിനും ഗണേശ പ്രീതിക്കുമായി നടത്തുന്ന ഈ വിശേഷാൽ ഹോമത്തിൽ നൂറുകണക്കിന് ആളുകൾ പങ്കെടുക്കുന്നു.',
     },
     {
@@ -444,7 +444,7 @@ export const EVENTS_DATA = {
       title: 'മാസ ചതയ ദിന പൂജ',
       eng: 'Monthly Chathayam Pooja',
       recurrence: 'എല്ലാ മാസവും ചതയം നക്ഷത്രം',
-      images: ['/images/events/chathayam.jpg'],
+      images: ['/images/events/chathayam.webp'],
       desc: 'കണ്ണംകോട് സുബ്രഹ്മണ്യ സ്വാമി ക്ഷേത്രത്തിന്റെ ഉത്ഭവത്തിന് കാരണഭൂതനായ ഭഗവാൻ ശ്രീനാരായണഗുരുദേവന്റെ തിരു അവതാര ദിനമാണ് ചതയം നക്ഷത്രം. ക്ഷേത്ര സമുച്ചയത്തിലുള്ള ഗുരുദേവ ക്ഷേത്രത്തിൽ എല്ലാ മാസവും ചതയ പൂജ നടത്തപ്പെടുന്നു.',
     },
   ],

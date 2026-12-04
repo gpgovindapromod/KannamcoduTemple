@@ -16,7 +16,7 @@ export default function Gallery() {
       <PageHero
         title="Photo Gallery"
         subtitle="ക്ഷേത്ര ദൃശ്യങ്ങളും പുണ്യ നിമിഷങ്ങളും"
-        bgImage="/images/temple/temple-aerial.jpg"
+        bgImage="/images/temple/temple-aerial.webp"
       />
 
       <DarshanBar />

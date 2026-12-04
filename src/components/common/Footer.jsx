@@ -72,7 +72,7 @@ export default function Footer() {
               </ul>
             </div>
 
-            <div className="col-lg-3 col-md-4">
+            <div className="col-lg-3 col-md-6">
               <div className="footer-col-title">Contact</div>
               <div className="footer-contact-item">
                 <i className="fas fa-map-marker-alt" aria-hidden="true"></i>
@@ -101,7 +101,7 @@ export default function Footer() {
               </div>
               <div className="footer-contact-item">
                 <i className="fas fa-envelope" aria-hidden="true"></i>
-                <span>
+                <span style={{ wordBreak: 'break-word', overflowWrap: 'anywhere' }}>
                   <a
                     href={`mailto:${TEMPLE_INFO.email}`}
                     className="text-light text-decoration-none"
@@ -120,7 +120,7 @@ export default function Footer() {
               </div>
             </div>
 
-            <div className="col-lg-3 col-md-4">
+            <div className="col-lg-3 col-md-6">
               <div className="footer-col-title">Follow Us</div>
               <p className="footer-desc mb-3">
                 ക്ഷേത്രത്തിലെ വിശേഷങ്ങളും തൈപ്പൂയം ഉൾപ്പെടെയുള്ള ഉത്സവ അറിയിപ്പുകളും

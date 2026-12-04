@@ -1,4 +1,19 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
+
+// Pre-render one soft golden glow so each frame only needs drawImage()
+function createGlowSprite(size) {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const g = c.getContext('2d');
+  const r = size / 2;
+  const grad = g.createRadialGradient(r, r, 0, r, r, r);
+  grad.addColorStop(0, 'rgba(255, 230, 150, 1)');
+  grad.addColorStop(0.4, 'rgba(212, 160, 23, 0.6)');
+  grad.addColorStop(1, 'rgba(212, 160, 23, 0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, size, size);
+  return c;
+}
 
 export default function GoldenParticles() {
   const canvasRef = useRef(null);
@@ -7,76 +22,20 @@ export default function GoldenParticles() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    // Respect user prefers-reduced-motion preference or headless bots
-    if (
-      typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      return;
-    }
-    if (
-      typeof navigator !== 'undefined' &&
-      /Lighthouse|HeadlessChrome/i.test(navigator.userAgent)
-    ) {
-      return;
-    }
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
 
     const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
-    let animationFrameId;
-    let isVisible = false;
-    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-
-    // Use window dimensions / fast estimations to avoid forced synchronous layout
+    const isMobile = window.innerWidth < 768;
     let width = isMobile ? window.innerWidth || 360 : 1000;
     let height = isMobile ? 650 : 600;
     canvas.width = width;
     canvas.height = height;
 
-    const handleResize = () => {
-      if (!canvas) return;
-      const w = canvas.parentElement ? canvas.parentElement.clientWidth : window.innerWidth;
-      const h = canvas.parentElement ? canvas.parentElement.clientHeight : 600;
-      if (w && h) {
-        width = canvas.width = w;
-        height = canvas.height = h;
-      }
-    };
-    window.addEventListener('resize', handleResize, { passive: true });
-
-    // Pause animation when canvas is scrolled out of viewport or tab is hidden
-    let observer;
-    let isTabVisible = !document.hidden;
-
-    const handleVisibilityChange = () => {
-      isTabVisible = !document.hidden;
-      if (isVisible && isTabVisible && !animationFrameId) {
-        render();
-      }
-    };
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-
-    if ('IntersectionObserver' in window) {
-      observer = new IntersectionObserver(
-        ([entry]) => {
-          isVisible = entry.isIntersecting;
-          if (isVisible && isTabVisible && !animationFrameId) {
-            render();
-          }
-        },
-        { threshold: 0.05 }
-      );
-      observer.observe(canvas);
-    } else {
-      isVisible = true;
-      if (isTabVisible) render();
-    }
-
-    // 16-18 particles on mobile, 40 on desktop
+    const sprite = createGlowSprite(64);
     const particleCount = isMobile ? 18 : 40;
-    const particles = Array.from({ length: particleCount }).map(() => ({
+    const particles = Array.from({ length: particleCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
       radius: Math.random() * (isMobile ? 1.8 : 2.5) + 0.8,
@@ -86,6 +45,10 @@ export default function GoldenParticles() {
       pulse: Math.random() * 0.04 + 0.01,
     }));
 
+    let animationFrameId = null;
+    let isVisible = false;
+    let isTabVisible = !document.hidden;
+
     const render = () => {
       if (!isVisible || !isTabVisible) {
         animationFrameId = null;
@@ -93,37 +56,63 @@ export default function GoldenParticles() {
       }
 
       ctx.clearRect(0, 0, width, height);
+      const now = Date.now();
 
-      particles.forEach((p) => {
+      for (const p of particles) {
         p.y += p.speedY;
         p.x += p.speedX;
-        p.opacity += Math.sin(Date.now() * p.pulse * 0.05) * 0.01;
+        p.opacity += Math.sin(now * p.pulse * 0.05) * 0.01;
+        p.opacity = Math.max(0.05, Math.min(1, p.opacity));
 
         if (p.y < 0) {
           p.y = height + 10;
           p.x = Math.random() * width;
         }
 
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-
-        // Golden glow radial gradient for each particle
-        const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius * 2.5);
-        gradient.addColorStop(0, `rgba(255, 230, 150, ${Math.max(0, Math.min(1, p.opacity))})`);
-        gradient.addColorStop(
-          0.5,
-          `rgba(212, 160, 23, ${Math.max(0, Math.min(1, p.opacity * 0.6))})`
-        );
-        gradient.addColorStop(1, 'rgba(212, 160, 23, 0)');
-
-        ctx.fillStyle = gradient;
-        ctx.fill();
-        ctx.restore();
-      });
+        const size = p.radius * 5; // glow diameter (radius * 2.5 each side)
+        ctx.globalAlpha = p.opacity;
+        ctx.drawImage(sprite, p.x - size / 2, p.y - size / 2, size, size);
+      }
+      ctx.globalAlpha = 1;
 
       animationFrameId = requestAnimationFrame(render);
     };
+
+    const start = () => {
+      if (isVisible && isTabVisible && !animationFrameId) render();
+    };
+
+    const handleResize = () => {
+      const parent = canvas.parentElement;
+      const w = parent ? parent.clientWidth : window.innerWidth;
+      const h = parent ? parent.clientHeight : 600;
+      if (w && h) {
+        width = canvas.width = w;
+        height = canvas.height = h;
+      }
+    };
+    window.addEventListener('resize', handleResize, { passive: true });
+
+    const handleVisibilityChange = () => {
+      isTabVisible = !document.hidden;
+      start();
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    let observer;
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          isVisible = entry.isIntersecting;
+          start();
+        },
+        { threshold: 0.05 }
+      );
+      observer.observe(canvas);
+    } else {
+      isVisible = true;
+      start();
+    }
 
     return () => {
       window.removeEventListener('resize', handleResize);
