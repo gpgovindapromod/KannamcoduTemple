@@ -17,7 +17,7 @@ export default function Footer() {
                 <div>
                   <div
                     style={{
-                      fontFamily: 'var(--font-heading)',
+                      fontFamily: "'Times New Roman', Times, var(--font-malayalam), serif",
                       color: 'var(--gold-light)',
                       fontSize: '0.85rem',
                       letterSpacing: '1px',
@@ -27,7 +27,7 @@ export default function Footer() {
                   </div>
                   <div
                     style={{
-                      fontFamily: 'var(--font-malayalam)',
+                      fontFamily: "'Times New Roman', Times, var(--font-malayalam), serif",
                       color: 'rgba(255,220,150,0.7)',
                       fontSize: '0.8rem',
                     }}
@@ -42,7 +42,7 @@ export default function Footer() {
               </p>
               <p
                 className="footer-desc mt-2"
-                style={{ fontFamily: 'var(--font-malayalam)', fontSize: '0.85rem' }}
+                style={{ fontSize: '0.85rem' }}
               >
                 ഭക്തിയുടെയും ആദ്ധ്യാത്മികതയുടെയും ഈ ദേവാലയം സർവ്വ ജനങ്ങൾക്കും തുറന്നിരിക്കുന്നു.
               </p>
@@ -112,7 +112,7 @@ export default function Footer() {
               </div>
               <div className="footer-contact-item">
                 <i className="fas fa-clock" aria-hidden="true"></i>
-                <span style={{ fontFamily: 'var(--font-malayalam)', fontSize: '0.85rem' }}>
+                <span style={{ fontSize: '0.85rem' }}>
                   {TEMPLE_INFO.darshan.morning.start} – {TEMPLE_INFO.darshan.morning.end}
                   <br />
                   {TEMPLE_INFO.darshan.evening.start} – {TEMPLE_INFO.darshan.evening.end}

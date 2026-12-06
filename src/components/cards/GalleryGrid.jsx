@@ -32,7 +32,7 @@ export default function GalleryGrid({ limit = 0, showFilters = true }) {
       )}
 
       <div className="gallery-grid">
-        {items.map((item) => (
+        {items.map((item, idx) => (
           <div
             key={item.id}
             className="gallery-item"
@@ -51,7 +51,7 @@ export default function GalleryGrid({ limit = 0, showFilters = true }) {
               <img
                 src={item.url}
                 alt={item.captionEng || item.caption}
-                loading="lazy"
+                loading={limit === 0 && idx < 4 ? 'eager' : 'lazy'}
                 decoding="async"
                 width="600"
                 height="450"

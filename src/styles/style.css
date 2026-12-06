@@ -1865,10 +1865,11 @@ body::-webkit-scrollbar,
   color: rgba(255, 255, 255, 0.85);
   padding: 4.5rem 0 2rem;
   border-top: 3px solid var(--gold);
+  font-family: 'Times New Roman', Times, var(--font-malayalam), serif;
 }
 
 .footer-col-title {
-  font-family: var(--font-heading);
+  font-family: 'Times New Roman', Times, var(--font-malayalam), serif;
   font-size: 1.05rem;
   color: var(--gold-light);
   letter-spacing: 1px;
@@ -1888,7 +1889,7 @@ body::-webkit-scrollbar,
 }
 
 .footer-desc {
-  font-family: var(--font-malayalam);
+  font-family: 'Times New Roman', Times, var(--font-malayalam), serif;
   font-size: 0.9rem;
   line-height: 1.8;
   color: rgba(255, 235, 205, 0.75);
@@ -1906,7 +1907,7 @@ body::-webkit-scrollbar,
 .footer-links a {
   color: rgba(255, 235, 205, 0.8);
   text-decoration: none;
-  font-family: var(--font-heading);
+  font-family: 'Times New Roman', Times, var(--font-malayalam), serif;
   font-size: 0.88rem;
   transition: all 0.2s;
 }
@@ -1921,7 +1922,7 @@ body::-webkit-scrollbar,
   align-items: flex-start;
   gap: 12px;
   margin-bottom: 0.9rem;
-  font-family: var(--font-malayalam);
+  font-family: 'Times New Roman', Times, var(--font-malayalam), serif;
   font-size: 0.88rem;
   color: rgba(255, 235, 205, 0.8);
   word-break: break-word;
@@ -1965,7 +1966,7 @@ body::-webkit-scrollbar,
   padding-top: 1.8rem;
   padding-bottom: 4.5rem;
   margin-top: 3.5rem;
-  font-family: var(--font-malayalam);
+  font-family: 'Times New Roman', Times, var(--font-malayalam), serif;
   font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.5);
 }
@@ -3259,14 +3260,4 @@ body {
 .page-loading-fallback {
   width: 100%;
   min-height: 50vh;
-}
-
-/* ===================================================
-   CONTENT VISIBILITY FOR BELOW-THE-FOLD SECTIONS
-=================================================== */
-.gallery-grid,
-.home-festivals-section,
-#about {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 600px;
 }

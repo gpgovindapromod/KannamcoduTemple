@@ -522,9 +522,7 @@ export default function Home() {
             subtitle="വേൽ കാവടി, മഞ്ഞൾ നീരാട്ട്, അഗ്നി കാവടി തുടങ്ങിയ പുണ്യ ദൃശ്യങ്ങൾ"
           />
 
-          <AnimatedContent distance={30}>
-            <GalleryGrid limit={9} showFilters={true} />
-          </AnimatedContent>
+          <GalleryGrid limit={9} showFilters={true} />
 
           <div className="text-center mt-5">
             <Link to="/gallery" className="btn-temple btn btn-lg text-decoration-none">
