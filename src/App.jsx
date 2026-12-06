@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 
+import SplashScreen from './components/features/SplashScreen';
 import Navbar from './components/common/Navbar';
 import Footer from './components/common/Footer';
 import ScrollToTopButton from './components/common/ScrollToTopButton';
@@ -13,8 +14,6 @@ import Gallery from './pages/Gallery';
 import Contact from './pages/Contact';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import { safeStorage } from './utils/helpers';
-
-const SplashScreen = lazy(() => import('./components/features/SplashScreen'));
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -49,11 +48,7 @@ export default function App() {
 
   return (
     <>
-      {showSplash && (
-        <Suspense fallback={null}>
-          <SplashScreen onFinish={handleSplashFinish} />
-        </Suspense>
-      )}
+      {showSplash && <SplashScreen onFinish={handleSplashFinish} />}
 
       <div className="app-container">
         <ScrollToTop />
